@@ -283,7 +283,15 @@ nav.tabs a{position:relative}nav.tabs a.dot::after{content:"";position:absolute;
 .cm{margin-top:12px}.cm h4{margin:0 0 8px;font:600 16px Outfit,sans-serif}
 @media (max-width:420px){nav.tabs a{font-size:10px}nav.tabs a svg{width:20px;height:20px}}
 </style>
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><script>window.__COFRE__=(()=>{const SHEET='1ztsMEVBqa-rF7HPsFl35EOS7M9REm7iTyhGzGNG8z0c';
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><script>/* Android fora do Chrome: pula sozinho para o Chrome (uma vez por sessão; sem Chrome, fica aqui) */
+(function(){try{var u=navigator.userAgent;if(!/Android/.test(u))return;
+if(/Chrome\//.test(u)&&!/EdgA|OPR|SamsungBrowser|MiuiBrowser|YaBrowser|HeyTap|UCBrowser|Firefox|; wv\)/.test(u))return;
+if(/[?&]fica=1/.test(location.search))return;
+if(matchMedia('(display-mode: standalone)').matches)return;
+if(sessionStorage.getItem('borgui-pulo'))return;sessionStorage.setItem('borgui-pulo','1');
+var fb=location.origin+location.pathname+'?fica=1';
+location.replace('intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(fb)+';end')}catch(e){}})();
+</script><script>window.__COFRE__=(()=>{const SHEET='1ztsMEVBqa-rF7HPsFl35EOS7M9REm7iTyhGzGNG8z0c';
 const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pegar=()=>new Promise((ok,no)=>{const cb='__bg'+Date.now();const s=document.createElement('script');const t=setTimeout(()=>{no('tempo')},20000);
 window[cb]=r=>{clearTimeout(t);delete window[cb];s.remove();try{const v=(r.table.rows||[]).map(x=>String(x.c&&x.c[0]&&x.c[0].v||'').replace(/^~/,'')).filter(Boolean);ok({s:v[0],i:v[1],c:v.slice(2).join('')})}catch(e){no(e)}};
@@ -866,12 +874,14 @@ function instHTML(){if(SOLO())return'<p>Vocês já estão usando o app da obra. 
 if(INST)return'<p><b>Pronto!</b> O app da Borgui está na tela inicial do celular. Das próximas vezes, abram por ele.</p>';
 if(ESTADO==='instalando')return`<p><b>Instalando…</b> Em alguns segundos o ícone da Borgui aparece na tela do celular.</p><details class="naof"><summary>Não apareceu? Façam assim</summary>${passos()}</details>`;
 if(ESTADO==='falhou')return`<p>Não deu para instalar automaticamente. Façam assim:</p>${passos()}`;
+if(AND&&!CHROME)return`<p>Para o app funcionar melhor, instalem pelo <b>Chrome</b>.</p><div class="row"><button type="button" class="btn" data-chrome>Abrir no Chrome</button></div><details class="naof"><summary>Prefiro instalar por aqui</summary>${DEF?'<div class="row"><button type="button" class="btn" data-inst>Instalar o app</button></div>':''}${passos()}</details>`;
 if(DEF&&!IOS&&!INAPP)return`<p>Um toque e o portal vira um app com o ícone da Borgui na tela do celular.</p><div class="row"><button type="button" class="btn" data-inst>Instalar o app</button></div><details class="naof"><summary>Não funcionou? Façam assim</summary>${passos()}</details>`;
 return passos()}
 function instUI(){const t=$('tut-inst');if(t)t.innerHTML=instHTML();const c=$('inst');if(!c)return;let no=0;try{no=+localStorage.getItem('borgui-inst-no')||0}catch(e){}
 if(!CEL||SOLO()||INST||Date.now()<no){c.hidden=true;return}c.innerHTML=`<h3><img src="apple-touch-icon.png" alt="">Instalem o app da obra</h3>${instHTML()}<div class="row"><button type="button" class="lk" data-nao>Agora não</button></div>`;c.hidden=false}
 let instT=0;
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-inst],[data-seta],[data-cop],[data-nao]');if(!t)return;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-inst],[data-seta],[data-cop],[data-nao],[data-chrome]');if(!t)return;
+if(t.hasAttribute('data-chrome')){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end';return}
 if(t.hasAttribute('data-inst')&&DEF){const d=DEF;DEF=null;let ch=null;try{d.prompt();ch=await d.userChoice}catch(x){}
  if(ch&&ch.outcome==='accepted'){ESTADO='instalando';clearTimeout(instT);instT=setTimeout(()=>{if(!INST){ESTADO='falhou';instUI()}},25000)}else ESTADO='';instUI()}
 if(t.hasAttribute('data-cop'))copiar();
