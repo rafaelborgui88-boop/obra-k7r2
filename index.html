@@ -231,6 +231,7 @@ nav.tabs a.on{background:var(--orSoft);color:var(--orInk)}
 .adi{margin-top:14px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:var(--grSoft);color:var(--ink);border:1px solid color-mix(in srgb,var(--gr) 35%,transparent)}
 .adi svg{width:26px;height:26px;flex:none;stroke:var(--gr);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .adi b{color:var(--gr)}.adi p{margin:2px 0 0;font-size:14px;line-height:1.45}
+.inst[hidden]{display:none!important}#tut ol{text-align:left;max-width:320px;margin:10px auto 0;padding-left:22px;color:var(--mute);font-size:15px;line-height:1.5}#tut ol li{margin-bottom:4px}
 .inst{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);border:2px solid var(--or);display:grid;gap:10px}
 .inst h3{margin:0;font:700 17px Outfit,sans-serif;display:flex;align-items:center;gap:10px}.inst h3 img{width:34px;height:34px;border-radius:9px}
 .inst p,.inst ol{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}.inst ol{padding-left:20px}
@@ -246,7 +247,7 @@ nav.tabs a{position:relative}nav.tabs a.dot::after{content:"";position:absolute;
 #tut{position:fixed;inset:0;z-index:30;background:rgb(0 0 0/.55);display:grid;place-items:end center;padding:0}
 #tut[hidden]{display:none}
 #tut .bx{width:min(520px,100%);background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:22px 20px max(20px,env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgb(0 0 0/.25)}
-#tut .sl{display:none;text-align:center;min-height:250px}#tut .sl.on{display:block;animation:rise .4s both}
+#tut .sl{display:none;text-align:center;min-height:300px}#tut .sl.on{display:block;animation:rise .4s both}
 #tut .ico{width:74px;height:74px;margin:4px auto 12px;border-radius:24px;background:var(--orSoft);display:grid;place-items:center}
 #tut .ico svg{width:38px;height:38px;stroke:var(--or);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #tut h2{font:700 22px Outfit,sans-serif;margin:0 0 8px}#tut p{margin:0 auto;max-width:34ch;color:var(--mute);font-size:15.5px;line-height:1.5}
@@ -293,7 +294,7 @@ const abrir=async k=>{const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(C
 const daSenha=async pw=>{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
 return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(C.s),iterations:600000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},true,['decrypt'])};
 return new Promise(async ok=>{try{const g=localStorage.getItem(K),gc=localStorage.getItem(KC);if(g&&gc){window.__CHAVE__=gc;const k=await crypto.subtle.importKey('raw',b(g),'AES-GCM',true,['decrypt']);ok(await abrir(k));return}}catch(e){}
-const L=document.getElementById('lk'),I=document.getElementById('lk-i'),B=document.getElementById('lk-b'),E=document.getElementById('lk-e');L.hidden=false;
+const L=document.getElementById('lk'),I=document.getElementById('lk-i'),B=document.getElementById('lk-b'),E=document.getElementById('lk-e');L.hidden=false;dispatchEvent(new Event('borgui-lock'));
 L.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();if(!I.value.trim())return;B.disabled=true;B.textContent='Abrindo…';E.textContent='';
 try{const k=await daSenha(I.value);const d=await abrir(k);window.__CHAVE__=await hx('borgui:'+I.value.toLowerCase().replace(/[^a-z0-9]/g,''));try{localStorage.setItem(KC,window.__CHAVE__);const r=new Uint8Array(await crypto.subtle.exportKey('raw',k));localStorage.setItem(K,btoa(String.fromCharCode(...r)))}catch(e){}
 L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem de novo.';B.disabled=false;B.textContent='Entrar'}})})})})();</script><script>if(window.top!==window.self){window.top.location=window.self.location}</script><meta name="theme-color" content="#eb6319"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Borgui"><meta name="application-name" content="Borgui"></head>
@@ -307,7 +308,6 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 <a href="#cronograma"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Cronograma</a>
 <a href="#materiais"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Materiais</a>
 <a href="#diario"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Diário</a>
-<a href="#casa"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h3v-3h3"/></svg>Sua casa</a>
 <a href="#financeiro"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg>Financeiro</a>
 </nav>
 </header>
@@ -446,17 +446,6 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 <div class="filt" id="ft-f" role="group" aria-label="Etapa"></div><div class="gal" id="ft-all"></div></section>
 </section>
 
-<section class="view" id="v-casa">
-<h2 class="vt">Sua casa por dentro</h2>
-<p class="vs">Onde passam os canos e os fios de cada parede, o manual da casa e as garantias. Fica guardado para sempre.</p>
-<section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h3v-3h3"/></svg></span><h2>Mapa das paredes</h2></div>
-<div class="filt2" id="ca-f"></div><div id="ca-map"></div></section>
-<div class="grid g2">
-<section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><h2>Manual da casa</h2></div><div id="ca-man"><div class="vazio">No fim da obra: como cuidar da caixa d'água, onde ficam os registros e o quadro de luz, e o que fazer em cada caso.</div></div></section>
-<section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>Garantias e contatos</h2></div><div id="ca-gar"><div class="vazio">Na entrega: as garantias dos serviços e os contatos da Borgui para qualquer dúvida.</div></div></section>
-</div>
-</section>
-
 <section class="view" id="v-financeiro"><div class="card" style="margin:0 0 18px;border-color:#f5c9ad;background:#fff6f0;display:flex;gap:12px;align-items:flex-start"><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1;min-width:0"><b style="font-family:Outfit,sans-serif;font-size:16px;display:block;margin-top:8px">Segurança nos pagamentos</b><p style="margin:4px 0 0;font-size:14px;line-height:1.45;color:#5b4636">A Borgui <b>nunca</b> pede dinheiro de número novo, nem pede Pix para conta de outra pessoa, nem muda valores ou forma de pagamento por mensagem. Se chegar qualquer pedido diferente do combinado, <b>liguem para o Rafael antes de pagar</b>: (53) 98462-6922.</p></div></div>
 <h2 class="vt">Pagamentos</h2>
 <p class="vs">O valor do contrato e os vales, com as datas.</p>
@@ -478,11 +467,14 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 
 <div id="lb" hidden role="dialog" aria-label="Foto"><img id="lb-i" alt=""><div class="bar2"><button type="button" id="lb-p" aria-label="Anterior">‹</button><p id="lb-t"></p><button type="button" id="lb-n" aria-label="Próxima">›</button><button type="button" id="lb-x" aria-label="Fechar">×</button></div></div>
 <div id="tut" hidden role="dialog" aria-label="Como usar o portal"><div class="bx">
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div><h2>Bem-vindos ao portal da obra</h2><p>Aqui vocês acompanham tudo o que acontece na obra: avanço, fotos, diário, materiais e pagamentos. Atualizado todos os dias.</p></div>
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div><h2>Toquem para abrir</h2><p>No Cronograma e nos Materiais, toquem numa etapa para ver os serviços e os itens. A setinha mostra o que abre.</p><div class="demo"><div class="et" style="margin:0"><div style="padding:12px 14px;display:grid;gap:8px"><b style="font-family:Outfit">Fundações</b><span class="tg" style="grid-column:auto"><span class="a">ver serviços</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div></div></div>
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2>Notas, documentos e orçamentos</h2><p>Mandem por aqui as notas fiscais, os projetos e os orçamentos das lojas. Fica tudo guardado e a Borgui recebe na hora.</p></div>
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-5h3v-3h3"/></svg></div><h2>Sua casa por dentro</h2><p>Durante a obra, guardamos as fotos dos canos e fios de cada parede. Depois de pronta, vocês sabem onde podem furar.</p></div>
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h2>Coloquem na tela inicial</h2><div id="tut-inst"></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div><h2>Bem-vindos ao portal da obra</h2><p>Aqui vocês acompanham a obra de perto, de qualquer lugar. Tudo é atualizado todos os dias, e o que mudou desde a última visita aparece com a marca <span class="nv" style="margin:0">NOVO</span>.</p></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M12 18l4-5"/></svg></div><h2>Como está a obra</h2><p>No Resumo: quanto já está pronto, quanto era o previsto para hoje e quais são os próximos serviços.</p><div class="demo"><div class="duo" style="margin:0"><div class="tile hl"><div class="l">Pronto</div><div class="v">34%</div></div><div class="tile"><div class="l">Previsto hoje</div><div class="v">30%</div></div></div><p style="font-size:12px;margin-top:6px;text-align:center">exemplo</p></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></div><h2>Cronograma</h2><p>A obra semana a semana e etapa por etapa. Toquem numa etapa para ver cada serviço, com as datas previstas e as reais.</p><div class="demo"><div class="et" style="margin:0;border:1px solid var(--line);border-radius:18px"><div style="padding:12px 14px;display:grid;gap:8px"><b style="font-family:Outfit">Fundações <span class="ad">adiantada</span></b><span class="tg" style="grid-column:auto"><span class="a">ver serviços</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div></div></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></div><h2>Fotos e diário</h2><p>As fotos da obra, o resumo de cada dia e, a cada 15 dias, o relatório completo em PDF para baixar.</p><div class="demo"><div class="rel"><span class="pdf">PDF</span><div><b>Relatório nº 1</b><br><small style="color:var(--mute)">Diário de obra da quinzena</small></div></div></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div><h2>Materiais e orçamentos</h2><p>O que comprar em cada etapa, o que já chegou e o aviso do que falta. Guardem aqui as notas fiscais e os orçamentos das lojas: o mais barato fica destacado.</p><div class="demo"><div class="orc bar" style="margin:0"><div><b>Loja (exemplo)</b><br><span class="chip c-gr">mais barato</span></div><div class="vl">R$ 16.900</div></div></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2>Projetos e documentos</h2><p>Plantas, projetos e o orçamento da obra ficam no Resumo, em Projeto e documentos. Vocês também podem enviar os seus: a Borgui vê na hora.</p></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></div><h2>Pagamentos</h2><p>O valor do contrato e cada vale, com a data. O vale aparece como pago quando a Borgui recebe.</p><div class="demo"><div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--orSoft);font-size:14px;line-height:1.45"><span class="lock" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>A Borgui <b>nunca</b> pede dinheiro de número novo nem muda a conta por mensagem. Na dúvida, liguem antes de pagar.</span></div></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h2>Coloquem na tela inicial</h2><div id="tut-inst"></div><p style="font-size:13px;margin-top:12px">O botão <b>?</b> lá em cima abre este guia de novo.</p></div>
 <div class="pts" id="tut-p"></div>
 <div class="bt"><button type="button" class="pul" id="tut-x">Pular</button><button type="button" class="btn" id="tut-n">Próximo</button></div>
 </div></div>
@@ -521,12 +513,13 @@ $('lb-x').onclick=()=>$('lb').hidden=true;
 {let sx=null;$('lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)abreF(fi+(dx<0?1:-1))},{passive:true})}$('lb-p').onclick=()=>abreF(fi-1);$('lb-n').onclick=()=>abreF(fi+1);
 document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;if(e.key==='ArrowLeft')abreF(fi-1);if(e.key==='ArrowRight')abreF(fi+1)});
 
-/* ===== abertura (2,5 s, uma vez por dia) ===== */
-const sp=$('splash');let abre=!RM;
-try{const k='borgui-splash',h=new Date().toDateString();if(localStorage.getItem(k)===h)abre=false;else localStorage.setItem(k,h)}catch(e){}
-if(abre){sp.querySelectorAll('g path').forEach(p=>{p.setAttribute('class','o');p.setAttribute('pathLength','1')});setTimeout(()=>sp.classList.add('out'),3000)}else sp.classList.add('out');
-const atraso=abre?3:0;
-document.querySelector('.brand img').addEventListener('click',()=>{if(RM)return;sp.querySelectorAll('g path').forEach(p=>{p.setAttribute('class','o');p.setAttribute('pathLength','1')});sp.classList.remove('out');sp.querySelectorAll('path').forEach(p=>{p.style.animation='none';void p.getBBox();p.style.animation=''});setTimeout(()=>sp.classList.add('out'),3000)});
+/* ===== abertura (2,5 s, toda vez que o app abre; depois do código) ===== */
+const sp=$('splash');let spT=Date.now(),TRANC=false,atraso=0;
+const logo=()=>{if(RM){sp.classList.add('out');return}sp.classList.remove('out');sp.querySelectorAll('g path').forEach(p=>{p.setAttribute('class','o');p.setAttribute('pathLength','1')});sp.querySelectorAll('path').forEach(p=>{p.style.animation='none';void p.getBBox();p.style.animation=''});spT=Date.now()};
+const logoFim=()=>{if(RM){sp.classList.add('out');return 0}const r=Math.max(0,3000-(Date.now()-spT));setTimeout(()=>sp.classList.add('out'),r);return r/1000};
+logo();
+addEventListener('borgui-lock',()=>{TRANC=true;sp.classList.add('out')});
+document.querySelector('.brand img').addEventListener('click',()=>{if(RM)return;logo();logoFim()});
 
 /* título se formando */
 const forma=(el,d)=>{el.innerHTML=el.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${d+i*.12}s">${esc(w)}</span>`).join(' ')};
@@ -551,7 +544,7 @@ const C={f:(d.fotos||[]).map(x=>x.url),d:dias.map(x=>x[0]),v:vales.filter(x=>x[2
 etapas.forEach(e=>e[4].forEach(x=>{if(x[3]==='c')C.s.push(x[0])}));
 if(V){const nw=(k,arr)=>new Set(arr.filter(x=>!(V[k]||[]).includes(x)));NVF=nw('f',C.f);NVD=nw('d',C.d);NVV=nw('v',C.v);NVS=nw('s',C.s);NVR=nw('r',C.r);NVC=nw('c',C.c);
 const dot=(h,on)=>{const a=document.querySelector('nav.tabs a[href="#'+h+'"]');if(a&&on)a.classList.add('dot')};
-dot('resumo',NVF.size||NVS.size);dot('diario',NVD.size||NVR.size||NVF.size);dot('cronograma',NVS.size);dot('financeiro',NVV.size);dot('casa',NVC.size)}
+dot('resumo',NVF.size||NVS.size);dot('diario',NVD.size||NVR.size||NVF.size);dot('cronograma',NVS.size);dot('financeiro',NVV.size)}
 try{localStorage.setItem('borgui-visto',JSON.stringify(C))}catch(e){}}CONTRATO=d.contrato;document.querySelectorAll('.ctot').forEach(e=>e.textContent=brl(d.contrato));
 $('ola').textContent=d.obra.saudacao;forma($('ola'),atraso+.1);
 $('h-nome').textContent=d.obra.nome;$('h-at').textContent='Atualizado em '+d.atualizado;
@@ -741,15 +734,6 @@ for(let i=NF.length-1;i>=0;i--){if(NF[i].url.includes(pre)&&!vivo.has(NF[i].url)
 const tem=new Set(NF.map(n=>n.url));j.notas.forEach(n=>{if(!tem.has(n.url)){const raw=n.nome.replace(/^\d{4}-\d{2}-\d{2}_[a-z0-9]+_/,'').replace(/\.[a-z0-9]+$/i,'').replace(/-/g,' ');NF.push({url:n.url,nome:raw.charAt(0).toUpperCase()+raw.slice(1),data:dm2(n.nome),pdf:/pdf/.test(n.tipo)})}});nfDraw();
 DOCV=j.docs;dcDraw();ORCS=j.orcamentos||[];oDraw()}).catch(()=>{});
 else if(!CH&&!DEMO)om.textContent='Para ver e guardar orçamentos, entrem de novo com o código da obra.'}
-/* ===== sua casa por dentro (v3) ===== */
-{const CS=(d.casa||[]).filter(x=>x&&okUrl(x.url));let fT='Todos';
-const caDraw=()=>{const tps=['Todos',...new Set(CS.map(x=>x.tipo).filter(Boolean))];$('ca-f').innerHTML=CS.length&&tps.length>2?tps.map(t=>`<button type="button" data-t="${esc(t)}"${t===fT?' class="on"':''}>${esc(t)}</button>`).join(''):'';
-const vis=CS.filter(x=>fT==='Todos'||x.tipo===fT);CA=vis;
-if(!vis.length){$('ca-map').innerHTML='<div class="vazio">Aqui vamos guardar onde passam os canos e os fios da sua obra, para vocês nunca furarem no lugar errado. As fotos entram conforme as paredes forem sendo feitas, antes do reboco.</div>';return}
-const cm={};vis.forEach((x,i)=>{(cm[x.comodo||'Outros']=cm[x.comodo||'Outros']||[]).push([x,i])});
-$('ca-map').innerHTML=Object.entries(cm).map(([c,L])=>`<div class="cm"><h4>${esc(c)}</h4><div class="gal">${L.map(([x,i])=>`<button type="button" class="fo ca" data-i="${i}">${NVC.has(x.url)?'<span class="nv">NOVO</span>':''}<img src="${esc(x.url)}" alt="${esc(x.legenda||'')}" loading="lazy"><span>${esc([x.parede,x.tipo,x.legenda].filter(Boolean).join(' · '))}${x.data?' · '+esc(x.data):''}</span></button>`).join('')}</div></div>`).join('')};
-$('ca-f').onclick=e=>{const b=e.target.closest('button');if(b){fT=b.dataset.t;caDraw()}};caDraw()}
-
 /* ===== financeiro ===== */
 {const VP=vales.filter(v=>v[2]),VF=vales.filter(v=>!v[2]);let todos=false;
 const lin=v=>{const nx=v===pv;return`<tr${nx?' class="nx"':''}><td>${v[0]}${NVV.has(v[0])?'<span class="nv">NOVO</span>':''}</td><td><span class="chip ${v[2]?'c-gr':nx?'c-or':'c-mu'}">${v[2]?'Pago':nx?'Próximo':'Previsto'}</span></td><td class="r">${brl(v[1])}</td></tr>`};
@@ -855,22 +839,26 @@ let DEF=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
 const INAPP=/FBAN|FBAV|Instagram|WhatsApp|Line\/| wv\)/.test(UA);
 const SOLO=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let INST=false;try{INST=localStorage.getItem('borgui-app')==='1'}catch(e){}
+const marcaInst=()=>{INST=true;try{localStorage.setItem('borgui-app','1')}catch(e){}};
 const SHR='<span class="shr"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span>';
 const copiar=()=>{const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>alertaCop('Link copiado! Agora colem no navegador.')).catch(()=>alertaCop(u))};
 const alertaCop=t=>{document.querySelectorAll('.cop-msg').forEach(e=>e.textContent=t)};
-function instHTML(){if(SOLO())return'<p>O app da obra já está na tela inicial deste celular. 👍</p>';
+function instHTML(){if(SOLO())return'<p>Vocês já estão usando o app da obra. 👍</p>';
+if(INST)return'<p><b>Pronto!</b> O app da Borgui já está na tela inicial do celular. Das próximas vezes, abram por ele.</p>';
 if(IOS)return`<ol><li>Toquem no botão Compartilhar ${SHR} do Safari (fica embaixo; se não aparecer, toquem antes em <b>•••</b>).</li><li>Escolham <b>Adicionar à Tela de Início</b>.</li><li>Toquem em <b>Adicionar</b>. Pronto: o ícone da Borgui aparece na tela.</li></ol><p style="font-size:13px;color:var(--mute)">Abriram pelo WhatsApp? Toquem no ícone da bússola ou em "Abrir no Safari" antes.</p><div class="row"><button type="button" class="btn" data-seta>Mostrar onde tocar</button></div>`;
 if(INAPP)return`<p>Este link abriu dentro de outro app. Para instalar, abram no <b>Chrome</b>: toquem nos <b>⋮</b> lá em cima e em <b>Abrir no Chrome</b>.</p><div class="row"><button type="button" class="btn" data-cop>Copiar o link</button></div><p class="cop-msg" style="font-size:13px;color:var(--mute)"></p>`;
 if(DEF)return`<p>Um toque e o portal vira um app com o ícone da Borgui na tela do celular.</p><div class="row"><button type="button" class="btn" data-inst>Instalar o app</button></div>`;
 return`<ol><li>Toquem nos <b>⋮</b> do Chrome (lá em cima, à direita).</li><li>Escolham <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li><li>Confirmem. O ícone da Borgui aparece na tela.</li></ol>`}
 function instUI(){const t=$('tut-inst');if(t)t.innerHTML=instHTML();const c=$('inst');if(!c)return;let no=0;try{no=+localStorage.getItem('borgui-inst-no')||0}catch(e){}
-if(SOLO()||Date.now()<no){c.hidden=true;return}c.innerHTML=`<h3><img src="apple-touch-icon.png" alt="">Instalem o app da obra</h3>${instHTML()}<div class="row"><button type="button" class="lk" data-nao>Agora não</button></div>`;c.hidden=false}
+if(SOLO()||INST||Date.now()<no){c.hidden=true;return}c.innerHTML=`<h3><img src="apple-touch-icon.png" alt="">Instalem o app da obra</h3>${instHTML()}<div class="row"><button type="button" class="lk" data-nao>Agora não</button></div>`;c.hidden=false}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-inst],[data-seta],[data-cop],[data-nao]');if(!t)return;
-if(t.hasAttribute('data-inst')&&DEF){DEF.prompt();try{await DEF.userChoice}catch(x){}DEF=null;instUI()}
+if(t.hasAttribute('data-inst')&&DEF){DEF.prompt();let ch=null;try{ch=await DEF.userChoice}catch(x){}DEF=null;if(ch&&ch.outcome==='accepted')marcaInst();instUI()}
 if(t.hasAttribute('data-cop'))copiar();
 if(t.hasAttribute('data-nao')){try{localStorage.setItem('borgui-inst-no',String(Date.now()+7*864e5))}catch(x){}$('inst').hidden=true}
 if(t.hasAttribute('data-seta')){$('tut').hidden=true;const s=document.createElement('div');s.className='seta';s.innerHTML='<span>Toquem aqui em Compartilhar</span><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';document.body.appendChild(s);setTimeout(()=>s.remove(),9000)}});
-addEventListener('appinstalled',()=>{try{localStorage.setItem('borgui-inst-no',String(Date.now()+3650*864e5))}catch(x){}instUI()});
+addEventListener('appinstalled',()=>{marcaInst();instUI()});
+if(SOLO())marcaInst();
 const tut=$('tut'),sls=[...tut.querySelectorAll('.sl')];let ti=0;
 const tShow=i=>{ti=i;sls.forEach((s,k)=>s.classList.toggle('on',k===i));$('tut-p').innerHTML=sls.map((s,k)=>`<i class="${k===i?'on':''}"></i>`).join('');$('tut-n').textContent=i===sls.length-1?'Começar':'Próximo';$('tut-x').style.visibility=i===sls.length-1?'hidden':'visible'};
 const tFecha=()=>{tut.hidden=true;try{localStorage.setItem('borgui-tut','1')}catch(e){}};
@@ -881,12 +869,12 @@ function posStart(){instUI();let v=null;try{v=localStorage.getItem('borgui-tut')
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* ===== abas ===== */
-const views=['resumo','cronograma','materiais','diario','casa','financeiro'],links=[...document.querySelectorAll('nav.tabs a')];
+const views=['resumo','cronograma','materiais','diario','financeiro'],links=[...document.querySelectorAll('nav.tabs a')];
 const abrir=()=>{let id=location.hash.slice(1);if(!views.includes(id))id='resumo';
 views.forEach(v=>$('v-'+v).classList.toggle('on',v===id));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 const t=$('v-'+id).querySelector('.vt');if(t&&!RM)forma(t,0);
 scrollTo(0,0);if(id==='cronograma')requestAnimationFrame(eixo);if(id==='resumo')requestAnimationFrame(tres)};
-window.__COFRE__.then(d=>{start(d);addEventListener('hashchange',abrir);abrir();posStart()}).catch(()=>{$('erro').hidden=false});
+window.__COFRE__.then(d=>{if(TRANC)logo();atraso=logoFim();start(d);addEventListener('hashchange',abrir);abrir();posStart()}).catch(()=>{sp.classList.add('out');$('erro').hidden=false});
 }
 </script>
 </body>
