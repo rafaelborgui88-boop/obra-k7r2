@@ -691,7 +691,18 @@ if(b[0]===0xFF&&b[1]===0xD8)return{ext:'jpg',ct:'image/jpeg'};
 if(b[0]===0x89&&a(1,3)==='PNG')return{ext:'png',ct:'image/png'};
 if(a(0,4)==='RIFF'&&a(8,4)==='WEBP')return{ext:'webp',ct:'image/webp'};
 if(a(4,4)==='ftyp'){const m=a(8,4);return/hei|mif|msf/i.test(m)?{ext:'heic',ct:'image/heic'}:null}}catch(e){}return null};
-const sobe=(bucket,path,f,ct,prog)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',SB+'/storage/v1/object/'+bucket+'/'+path);
+const sobeTus=async(bucket,path,f,ct,prog)=>{const EP=SB+'/storage/v1/upload/resumable',CH=6*1024*1024,b=t=>btoa(unescape(encodeURIComponent(t)));
+const H={apikey:SK,Authorization:'Bearer '+SK,'Tus-Resumable':'1.0.0','x-upsert':'false'};
+const xr=(m,u,h,body,onp)=>new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open(m,u);for(const k in h)x.setRequestHeader(k,h[k]);if(onp)x.upload.onprogress=onp;x.timeout=120000;x.onload=()=>ok(x);x.onerror=()=>no({st:0});x.ontimeout=()=>no({st:0});x.send(body||null)});
+let r=null;for(let t=0;t<3&&!r;t++){try{r=await xr('POST',EP,{...H,'Upload-Length':String(f.size),'Upload-Metadata':'bucketName '+b(bucket)+',objectName '+b(path)+',contentType '+b(ct)+',cacheControl '+b('3600')})}catch(e){await new Promise(z=>setTimeout(z,2000))}}
+if(!r)throw{st:0};if(r.status!==201)throw{st:r.status};const loc=new URL(r.getResponseHeader('Location'),EP).href;
+let off=0,falha=0;while(off<f.size){const fim=Math.min(off+CH,f.size);
+try{const x=await xr('PATCH',loc,{...H,'Upload-Offset':String(off),'Content-Type':'application/offset+octet-stream'},f.slice(off,fim),e=>{if(prog)prog(Math.round((off+e.loaded)*100/f.size))});
+if(x.status===204||x.status===200){off=+x.getResponseHeader('Upload-Offset')||fim;falha=0;continue}if(x.status!==409&&x.status<500)throw{st:x.status}}catch(e){if(e&&e.st)throw e}
+if(++falha>5)throw{st:0};await new Promise(z=>setTimeout(z,2000*falha));
+try{const h=await xr('HEAD',loc,H);const o=h.getResponseHeader('Upload-Offset');if(o!=null)off=+o}catch(e){}}
+if(prog)prog(100);return SB+'/storage/v1/object/public/'+bucket+'/'+path};
+const sobe=(bucket,path,f,ct,prog)=>f.size>6*1024*1024?sobeTus(bucket,path,f,ct,prog):new Promise((ok,no)=>{const x=new XMLHttpRequest();x.open('POST',SB+'/storage/v1/object/'+bucket+'/'+path);
 x.setRequestHeader('apikey',SK);x.setRequestHeader('Authorization','Bearer '+SK);x.setRequestHeader('Content-Type',ct);x.setRequestHeader('x-upsert','false');
 if(prog)x.upload.onprogress=e=>{if(e.lengthComputable)prog(Math.round(e.loaded*100/e.total))};
 x.onload=()=>x.status>=200&&x.status<300?ok(SB+'/storage/v1/object/public/'+bucket+'/'+path):no({st:x.status});
