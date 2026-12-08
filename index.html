@@ -587,6 +587,8 @@ const DP=DOCS.filter(x=>x.tipo!=='imagem');
 $('doc-pdf').innerHTML=DP.length?DP.map(x=>`<a class="doc" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="pdf">PDF</span><span><b>${esc(x.nome)}</b><small>${esc(x.obs||'Toque para abrir')}</small></span></a>`).join(''):(DI.length?'':'<div class="vazio">Os projetos e documentos da obra vão aparecer aqui.</div>');
 
 const SB='https://jelplpqrtotyvolycxyp.supabase.co',SK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImplbHBscHFydG90eXZvbHljeHlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNzY0NDcsImV4cCI6MjExMTY1MjQ0N30.HyYwLuqWXSdOEUh4NJiFML7WAkvNtyBl0kYC2vqOaXE',PASTA='obra-k7r2';const NF=(d.notas||[]).filter(x=>x&&okUrl(x.url));const DIA=864e5;
+/* ===== contagem de acessos (só para a Borgui) ===== */
+window.__conta=aba=>{try{if(window.__DEMO__||!window.__CHAVE__||localStorage.getItem('borgui-eu')==='1')return;const k='borgui-ct-'+aba;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(SB+'/functions/v1/portal',{method:'POST',keepalive:true,headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify({pasta:PASTA,chave:window.__CHAVE__,acao:'acesso',aba})}).catch(()=>{})}catch(e){}};
 const nfL=()=>{try{return JSON.parse(localStorage.getItem('borgui-nf')||'[]')}catch(e){return[]}};
 const nfDel=()=>{try{return JSON.parse(localStorage.getItem('borgui-nf-del')||'[]')}catch(e){return[]}};
 const nfPath=u=>{const k='/storage/v1/object/public/notas/';const i=(u||'').indexOf(k);return i<0?'':decodeURIComponent(u.slice(i+k.length))};
@@ -929,12 +931,14 @@ const tAbre=()=>{instUI();tShow(0);tut.hidden=false};
 function posStart(){instUI();let v=null;try{v=localStorage.getItem('borgui-tut')}catch(e){}if(!v&&!(IOS&&SOLO()))setTimeout(tAbre,atraso*1000+500);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
+/* ===== este celular é da Borgui (não conta acesso): abrir com ?eu=1 ===== */
+try{const q=new URLSearchParams(location.search);if(q.get('eu')==='1'){localStorage.setItem('borgui-eu','1');q.delete('eu');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);const m=document.createElement('div');m.textContent='Este celular não será contado';m.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:99;background:#eb6319;color:#fff;font:600 15px system-ui,sans-serif;padding:12px 18px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(m);setTimeout(()=>m.remove(),5000)}}catch(e){}
 /* ===== abas ===== */
 const views=['resumo','cronograma','materiais','diario','financeiro'],links=[...document.querySelectorAll('nav.tabs a')];
 const abrir=()=>{let id=location.hash.slice(1);if(!views.includes(id))id='resumo';
 views.forEach(v=>$('v-'+v).classList.toggle('on',v===id));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 const t=$('v-'+id).querySelector('.vt');if(t&&!RM)forma(t,0);
-scrollTo(0,0);if(id==='cronograma')requestAnimationFrame(eixo);if(id==='resumo')requestAnimationFrame(tres)};
+scrollTo(0,0);if(id==='cronograma')requestAnimationFrame(eixo);if(id==='resumo')requestAnimationFrame(tres);if(window.__conta)window.__conta(id)};
 window.__COFRE__.then(d=>{if(TRANC)logo();atraso=logoFim();start(d);addEventListener('hashchange',abrir);abrir();posStart()}).catch(()=>{sp.classList.add('out');$('erro').hidden=false});
 }
 </script>
