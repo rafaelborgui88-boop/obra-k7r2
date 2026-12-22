@@ -235,7 +235,7 @@ nav.tabs a.on{background:var(--orSoft);color:var(--orInk)}
 .tg{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:var(--orInk);padding:4px 10px 4px 12px;border-radius:99px;background:color-mix(in srgb,var(--orSoft) 60%,transparent)}
 .tg svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .tg .b{display:none}details[open]>summary .tg .a{display:none}details[open]>summary .tg .b{display:inline}details[open]>summary .tg svg{transform:rotate(180deg)}
-.mad{display:block;padding:10px 12px;border-radius:14px;background:var(--grSoft);color:var(--ink,inherit);margin-bottom:4px}.ad{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--grSoft);color:var(--gr);font-weight:700;font-size:12px}
+.mad{display:block;padding:10px 12px;border-radius:14px;background:var(--grSoft);color:var(--ink,inherit);margin-bottom:4px}.mpz{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.mpz:last-child{border:0}.mpz>b{font-size:14px;color:var(--ink,inherit)}.mpz>b.q,.pz.q{color:var(--orInk)}.pz{font-weight:700}.ad{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--grSoft);color:var(--gr);font-weight:700;font-size:12px}
 .adi{margin-top:14px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:var(--grSoft);color:var(--ink);border:1px solid color-mix(in srgb,var(--gr) 35%,transparent)}
 .adi svg{width:26px;height:26px;flex:none;stroke:var(--gr);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .adi b{color:var(--gr)}.adi p{margin:2px 0 0;font-size:14px;line-height:1.45}
@@ -510,7 +510,8 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ===== dados: vêm do arquivo dados.json, atualizado todo dia pela Borgui ===== */
 let sem,etapas,prox,mats,extras,entradas,dias,vales,CONTRATO,DATA;
-let ADI=0,quando=(n,d)=>({d:HOJE,txt:'em '+d,chip:d}),NVD=new Set(),NVV=new Set(),NVS=new Set(),NVR=new Set(),NVC=new Set();
+const ABT=/porta|janela|esquadria/i;/* aberturas: só para saber que existem, não travam a obra */
+let ADI=0,quando=(n,d)=>({d:HOJE,txt:'em '+d,chip:d}),prazoMat=()=>null,NVD=new Set(),NVV=new Set(),NVS=new Set(),NVR=new Set(),NVC=new Set();
 const TG=t=>`<span class="tg"><span class="a">${t}</span><span class="b">fechar</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>`;
 let eixo=()=>{};
 /* fotos: [{url,legenda,data,etapa}] url = /_blob/... ou https:// */
@@ -556,6 +557,14 @@ const f2=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padSt
 quando=(nome,dt)=>{const x=SVC[nome],p=dm(x?x[1]:dt)||dm(dt);if(ADI<5||!p)return{d:p||HOJE,txt:'em '+dt,chip:dt};
 let e=new Date(+p-ADI*DD);const am=new Date(+HOJE+DD);if(e<am)e=am;const wd=e.getDay();if(wd===6)e=new Date(+e+2*DD);if(wd===0)e=new Date(+e+DD);const dif=Math.round((e-HOJE)/DD);
 if(dif<=3)return{d:e,txt:'nos próximos dias',chip:'em breve'};const s0=seg(e);if(+s0<=+seg(HOJE))return{d:e,txt:'ainda esta semana',chip:'esta semana'};return{d:e,txt:'na semana de '+f2(s0),chip:'semana de '+f2(s0)}};
+/* data de cada material: só com datas_mat ligado nos dados (obra que nasceu com a lista montada junto do cronograma); aberturas sem data.  serviço que usa o material, já com o adiantamento; na obra 7 dias antes. Material -> serviço pelo nome */
+const MS=[[/metalon|longarina|ter[çc]a\b/i,/estrutura do telhado|telhado/i],[/telha/i,/^telhas|telhamento|telhado/i],[/forro/i,/forro/i],[/porta pronta|portas? interna/i,/portas internas|coloca\S+ de portas/i],[/janela|esquadria|vidro/i,/soleira da porta|peitoril|coloca\S+ de portas/i,1],[/granito|m[áa]rmore|soleira/i,/soleira|peitoril/i,1],[/rodap/i,/rodap/i],[/^piso/i,/^piso|porcelanato do piso/i],[/porcelanato|revestimento|cer[âa]mica|AC-?III|rejunte|nivelador/i,/porcelanato|revestimento|cer[âa]mica/i],[/quadro|disjuntor|caixas? de luz|eletroduto|corrugad/i,/caixas de luz|tubula\S+ e caixas/i],[/tinta|massa corrida|selador/i,/pintura/i],[/lou[çc]a|metais|torneira|vaso/i,/lou[çc]as/i],[/impermeab/i,/impermeab/i]];
+const NM=t=>t.toLowerCase().split(/,| e /)[0].trim();
+const util=(t,p)=>{const x=new Date(t);while([0,6].includes(x.getDay())||['25/12','01/01'].includes(f2(x)))x.setDate(x.getDate()+p);return x};
+if(d.datas_mat)prazoMat=(et,item)=>{if(ABT.test(item))return null;const todos=[];etapas.forEach(e=>e[4].forEach(x=>{if(x[3]!=='c')todos.push([x,e])}));const r=MS.find(z=>z[0].test(item));
+let c=r?todos.filter(([x])=>r[1].test(x[0])):[];if(!c.length)c=todos.filter(([x,e])=>NM(e[0])===NM(et));if(!c.length)return null;
+c.sort((a,b)=>dm(a[0][1])-dm(b[0][1]));const x=c[0][0],p=dm(x[1]),and=x[3]!=='n'||p-Math.max(ADI,0)*DD<=+HOJE;
+const ini=util(+p-Math.max(ADI,0)*DD,1),ate=util(+ini-7*DD,-1);return{serv:x[0],med:!!(r&&r[2]),ini:f2(ini),ate:f2(ate),ord:and?0:+ate,ja:and||ate<=HOJE,perto:ate-HOJE<=10*DD}};
 }
 /* ===== novidades desde a última visita (v3) ===== */
 {let V=null;try{V=JSON.parse(localStorage.getItem('borgui-visto')||'null')}catch(e){}
@@ -635,8 +644,11 @@ bt.textContent='Enviar nota';bt.disabled=!fi.files[0]})}
 let tot=0,ok=0,par=0,fal=0;mats.forEach(e=>e[1].forEach(m=>{if(m[2]==null)return;tot++;if(m[3]>=m[2])ok++;else if(m[3]>0)par++;else fal++}));
 const mtx=`<div><b>${tot}</b><span>itens na lista</span></div><div class="ok"><b>${ok}</b><span>já chegaram</span></div><div class="wt"><b>${fal+par}</b><span>faltam</span></div>`;
 $('r-mat').innerHTML=mtx;$('m-tot').innerHTML=mtx;
-/* aviso curto, sem datas (pedido do Rafael, 22/12/2026) */
-$('r-mat2').innerHTML=!(fal+par)?'Todo o material da lista já chegou.':ADI>=3?'<span class="mad">A obra está adiantada. Alguns materiais podem ser necessários antes do previsto: fiquem atentos.</span>':'';
+/* aviso curto, sem número de dias (Rafael, 22/12/2026); próximas datas só com datas_mat */
+{const pz=[];mats.forEach(e=>e[1].forEach(m=>{if(m[2]==null||m[3]>=m[2])return;const z=prazoMat(e[0],m[0]);if(z)pz.push([z,m[0]])}));
+const g={};pz.sort((a,b)=>a[0].ord-b[0].ord).forEach(([z,n])=>{const k=z.ja?'Agora':'Até '+z.ate;(g[k]=g[k]||{q:z.ja||z.perto,it:[]}).it.push(n)});
+$('r-mat2').innerHTML=!(fal+par)?'Todo o material da lista já chegou.':(ADI>=3?'<span class="mad">A obra está adiantada. Alguns materiais podem ser necessários antes do previsto: fiquem atentos.</span>':'')+Object.entries(g).slice(0,3).map(([k,x])=>`<span class="mpz"><b class="${x.q?'q':''}">${k}</b><span>${esc(x.it.slice(0,2).join(', '))}${x.it.length>2?' e mais '+(x.it.length-2):''}</span></span>`).join('');
+if(pz.length)$('m-tot').insertAdjacentHTML('afterend','<p class="note" style="margin:0 0 12px">As datas são prováveis e mudam junto com o ritmo da obra.</p>')}
 $('steps').innerHTML=prox.map((p,i)=>{const q=quando(p[0],p[1]);return`<li${i?'':' class="first"'}><span class="t">${esc(p[0])}${i?'':'<small>próximo serviço</small>'}</span><span class="chip ${i?'c-mu':'c-or'}">${esc(q.chip)}</span></li>`}).join('')+(ADI>=5?'<li style="border:0;padding:4px 2px"><span class="note" style="margin:0">Datas aproximadas: a obra está adiantada em relação ao cronograma.</span></li>':'');
 const feitos=[];etapas.forEach(e=>e[4].forEach(s=>{if(s[3]==='c')feitos.push([s[0]+(s[4]?' · '+s[4]:''),s[5]===s[6]?s[6]:s[5]+' a '+s[6]])}));
 feitos.reverse();$('dn-n').textContent=feitos.length+(feitos.length===1?' serviço':' serviços');
@@ -670,12 +682,11 @@ return`<li><span class="s">${esc(v[0])}${G(v[0])}</span><span class="chip ${sc}"
 
 /* ===== materiais ===== */
 let filtro='todos';
-const ABT=/porta|janela|esquadria/i;/* aberturas: só para saber que existem, não travam a obra */
 const st=m=>m[2]==null?['extra','Comprado a mais','c-bl']:m[3]>=m[2]?['ok','Chegou','c-gr']:m[3]>0?['falta','Chegou '+String(m[3]).replace('.',',')+' de '+m[2],'c-or']:['falta',ABT.test(m[0])?'Sem pressa':'Falta','c-mu'];
 const nq=v=>String(v).replace('.',',');
 const lista=()=>{$('m-list').innerHTML=mats.map((e,k)=>{const it=e[1].filter(m=>{const s=st(m)[0];return filtro==='todos'||(filtro==='ok'?s==='ok'||s==='extra':s==='falta')});
 if(!it.length)return'';const c=e[1].filter(m=>m[2]!=null&&m[3]>=m[2]).length,t=e[1].filter(m=>m[2]!=null).length;
-return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">${esc(e[0])}<small>${c} de ${t} itens chegaram</small></span><span class="chip ${c===t?'c-gr':c?'c-or':'c-mu'}">${c===t?'Completo':c?'Em parte':'A comprar'}</span>${TG('ver itens')}</summary><ul class="mt">${it.map(m=>{const s=st(m);return`<li><span>${esc(m[0])}${G(m[0])||'<br>'}<span class="q">${m[2]!=null?nq(m[2])+' '+esc(m[1]):nq(m[3])+' '+esc(m[1])}${s[0]==='falta'&&ABT.test(m[0])?' · pode vir no fim da obra':''}</span></span><span class="chip ${s[2]}">${esc(s[1])}</span></li>`}).join('')}</ul></details>`}).join('')+extraHTML()||'<p class="note">Nada aqui.</p>'};
+return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">${esc(e[0])}<small>${c} de ${t} itens chegaram</small></span><span class="chip ${c===t?'c-gr':c?'c-or':'c-mu'}">${c===t?'Completo':c?'Em parte':'A comprar'}</span>${TG('ver itens')}</summary><ul class="mt">${it.map(m=>{const s=st(m);return`<li><span>${esc(m[0])}${G(m[0])||'<br>'}<span class="q">${m[2]!=null?nq(m[2])+' '+esc(m[1]):nq(m[3])+' '+esc(m[1])}${s[0]==='falta'&&ABT.test(m[0])?' · pode vir no fim da obra':s[0]==='falta'?(z=>z?z.ja?' · <b class="pz q">precisa agora</b>':` · <b class="pz${z.perto?' q':''}">na obra até ${z.ate}</b>`:'')(prazoMat(e[0],m[0])):''}</span></span><span class="chip ${s[2]}">${esc(s[1])}</span></li>`}).join('')}</ul></details>`}).join('')+extraHTML()||'<p class="note">Nada aqui.</p>'};
 function extraHTML(){const it=extras.filter(x=>filtro==='todos'||(filtro==='ok'?x[3]==='ok':x[3]!=='ok'));if(!it.length)return'';const nOk=extras.filter(x=>x[3]==='ok').length;
 return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">Pedidos fora da lista<small>${extras.length} itens pedidos à parte · ${nOk} chegaram</small></span><span class="chip c-bl">Extras</span>${TG('ver itens')}</summary><ul class="mt">${it.map(x=>`<li><span>${esc(x[0])}<br><span class="q">${nq(x[1])} ${esc(x[2])} · ${esc(x[5])}</span></span><span class="chip ${x[3]==='ok'?'c-gr':'c-or'}">${x[3]==='ok'?'Chegou '+esc(x[4]):'Encomendado'}</span></li>`).join('')}</ul></details>`}
 lista();
