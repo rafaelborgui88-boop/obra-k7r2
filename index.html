@@ -147,6 +147,8 @@ details.et summary::-webkit-details-marker{display:none}
 .sv{list-style:none;margin:0;padding:0 16px 14px;display:grid;gap:8px}
 .sv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-radius:14px;background:var(--soft)}
 .sv .s{font-weight:500}
+.sv li>.chip{align-self:start}
+.gl{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--mute)}
 .sv .d{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .sv .d b{color:var(--ink);font-weight:500}
 .filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -192,13 +194,13 @@ tr.nx td:first-child{border-radius:12px 0 0 12px}tr.nx td:last-child{border-radi
 .fo span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;color:#fff;text-align:left;background:linear-gradient(transparent,rgb(0 0 0/.65))}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:10px}
 .vazio{color:var(--mute);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:18px;text-align:center}
-#lb{position:fixed;inset:0;z-index:30;background:#0d0d0d;display:grid;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) 12px max(16px,env(safe-area-inset-bottom,0px))}
+#lb{position:fixed;inset:0;z-index:30;background:#0d0d0d;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:max(16px,env(safe-area-inset-top,0px)) 12px max(16px,env(safe-area-inset-bottom,0px))}
 #lb[hidden]{display:none}.mrow[hidden]{display:none}.nf-del{flex:none;border:1px solid #f3c3a6;background:#fff;color:#c2410c;font:600 12px Outfit,sans-serif;padding:7px 10px;border-radius:9px}.nf-del.conf{background:#c2410c;color:#fff;border-color:#c2410c}.nf-del:disabled{opacity:.6}
 #lb img{touch-action:pan-y}
 .doc{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--soft);text-decoration:none;color:inherit}.doc .pdf{width:38px;height:44px;border-radius:9px;background:var(--orSoft);display:grid;place-items:center;font:700 11px Outfit,sans-serif;color:var(--orInk);flex:none}.doc b{display:block;font-weight:600}.doc small{color:var(--mute);font-size:13px}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:18px;background:#1f9d55;color:#fff;font:700 16px Outfit,sans-serif;text-decoration:none;margin-top:4px}
 
-#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:12px;align-self:center}
+#lb img{min-height:0;max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:12px;align-self:center}
 #lb .bar2{display:flex;align-items:center;gap:10px;color:#f2eee8;padding-top:10px}
 #lb .bar2 p{flex:1;margin:0;font-size:15px}
 #lb button{width:44px;height:44px;border-radius:50%;border:0;background:#2a2b2e;color:#fff;font-size:20px;cursor:pointer}
@@ -345,7 +347,7 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 </section>
 
 <section class="card" aria-labelledby="h-fi">
-<div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></span><h2 id="h-fi">Financeiro</h2><a class="more" href="#financeiro">Ver vales</a></div>
+<div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></span><h2 id="h-fi">Financeiro</h2><a class="more" href="#financeiro">Ver pagamentos</a></div>
 <div class="money">
 <div class="mrow tot"><span>Orçamento total</span><b class="ctot">R$ —</b></div>
 <div class="mrow pg"><span>Valor pago</span><b id="r-pago"></b></div>
@@ -445,7 +447,7 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 <div class="grid g2" style="margin-top:0">
 <section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h2 id="q-tit"></h2><span class="chip c-or" id="q-st"></span></div>
 <div id="dias"></div></section>
-<section class="card" style="align-self:start"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><h2>Relatórios (RDO)</h2></div>
+<section class="card" style="align-self:start"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><h2>Relatórios do período</h2></div>
 <div id="rel" style="display:grid;gap:10px"></div>
 <p class="note">Cada período de 14 dias ganha um relatório com os serviços, fotos, materiais e ocorrências. Todos ficam guardados aqui.</p>
 </section>
@@ -456,15 +458,15 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 
 <section class="view" id="v-financeiro"><div class="card" style="margin:0 0 18px;border-color:#f5c9ad;background:#fff6f0;display:flex;gap:12px;align-items:flex-start"><span class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div style="flex:1;min-width:0"><b style="font-family:Outfit,sans-serif;font-size:16px;display:block;margin-top:8px">Segurança nos pagamentos</b><p style="margin:4px 0 0;font-size:14px;line-height:1.45;color:#5b4636">A Borgui <b>nunca</b> pede dinheiro de número novo, nem pede Pix para conta de outra pessoa, nem muda valores ou forma de pagamento por mensagem. Se chegar qualquer pedido diferente do combinado, <b>liguem para o Rafael antes de pagar</b>: (53) 98462-6922.</p></div></div>
 <h2 class="vt">Pagamentos</h2>
-<p class="vs">O valor do contrato e os vales, com as datas.</p>
+<p class="vs">O valor do contrato e os pagamentos, com as datas.</p>
 <div class="grid g2r" style="margin-top:0">
 <section class="card" style="align-self:start"><div class="money">
 <div class="mrow tot"><span>Contrato</span><b class="ctot">R$ —</b></div>
 <div class="mrow pg"><span>Pago</span><b id="f-pago"></b></div>
 <div class="mrow" id="f-extr" hidden><span>Serviços extras</span><b id="f-ext"></b></div>
 <div class="mrow"><span>Restante</span><b id="f-rest"></b></div></div>
-<p class="note">Cada vale aparece como pago aqui quando a Borgui recebe.</p></section>
-<section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></span><h2>Vales</h2></div>
+<p class="note">Cada pagamento aparece como pago aqui quando a Borgui recebe.</p></section>
+<section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></span><h2>Pagamentos da obra</h2></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Situação</th><th class="r">Valor</th></tr></thead><tbody id="vales"></tbody></table></div><div class="vtog" id="v-tg"></div></section>
 <section class="card" style="grid-column:1/-1" aria-labelledby="h-ex"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><h2 id="h-ex">Serviços extras (fora do orçamento)</h2></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Serviço</th><th>Situação</th><th class="r">Valor</th></tr></thead><tbody id="ext-serv"></tbody></table></div>
@@ -481,7 +483,7 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 <div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></div><h2>Fotos e diário</h2><p>As fotos da obra, o resumo de cada dia e, a cada 14 dias, o relatório completo em PDF para baixar.</p><div class="demo"><div class="rel"><span class="pdf">PDF</span><div><b>Relatório nº 1</b><br><small style="color:var(--mute)">Diário de obra do período</small></div></div></div></div>
 <div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div><h2>Materiais e orçamentos</h2><p>O que comprar em cada etapa, o que já chegou e o aviso do que falta. Guardem aqui as notas fiscais e os orçamentos das lojas: o mais barato fica destacado.</p><div class="demo"><div class="orc bar" style="margin:0"><div><b>Loja (exemplo)</b><br><span class="chip c-gr">mais barato</span></div><div class="vl">R$ 16.900</div></div></div></div>
 <div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/></svg></div><h2>Projetos e documentos</h2><p>Plantas, projetos e o orçamento da obra ficam no Resumo, em Projeto e documentos. Vocês também podem enviar os seus: a Borgui vê na hora.</p></div>
-<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></div><h2>Pagamentos</h2><p>O valor do contrato e cada vale, com a data. O vale aparece como pago quando a Borgui recebe.</p><div class="demo"><div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--orSoft);font-size:14px;line-height:1.45"><span class="lock" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>A Borgui <b>nunca</b> pede dinheiro de número novo nem muda a conta por mensagem. Na dúvida, liguem antes de pagar.</span></div></div></div>
+<div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></div><h2>Pagamentos</h2><p>O valor do contrato e cada pagamento, com a data. Ele aparece como pago quando a Borgui recebe.</p><div class="demo"><div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--orSoft);font-size:14px;line-height:1.45"><span class="lock" style="width:34px;height:34px"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>A Borgui <b>nunca</b> pede dinheiro de número novo nem muda a conta por mensagem. Na dúvida, liguem antes de pagar.</span></div></div></div>
 <div class="sl"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h2>Coloquem na tela inicial</h2><div id="tut-inst"></div></div>
 <div class="pts" id="tut-p"></div>
 <div class="bt"><button type="button" class="pul" id="tut-x">Pular</button><button type="button" class="btn" id="tut-n">Próximo</button></div>
@@ -494,6 +496,8 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=s=>{const[d,m,y]=s.split('/').map(Number);return new Date(y<100?2000+y:y,m-1,d)};
+const GLO=[[/gabarito/i,'marcação da casa com tábuas e linhas'],[/platibanda/i,'mureta em volta do telhado'],[/AC-?III/i,'cola forte, para porcelanato'],[/chapisco/i,'base para o reboco grudar'],[/vergas?\b/i,'reforço sobre portas e janelas'],[/respaldo|\bcinta/i,'viga fina no topo das paredes'],[/contrapiso/i,'base de concreto do piso'],[/estanqueidade/i,'para ver se vaza'],[/eletroduto/i,'canos por onde passam os fios'],[/rejunte/i,'acabamento entre as peças']];
+const G=t=>{const x=GLO.find(g=>g[0].test(t||''));return x?`<small class="gl">${x[1]}</small>`:''};
 let HOJE,INI,FIM;
 const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -577,7 +581,7 @@ g.innerHTML=s}
 const XS=(d.extras_serv||[]).filter(x=>x&&x.servico),xTot=XS.reduce((a,x)=>a+(+x.valor||0),0),xPg=XS.reduce((a,x)=>a+(x.sit==='pago'?(+x.valor||0):0),0);const pago=vales.reduce((a,v)=>a+(v[2]?v[1]:0),0)+xPg,rest=CONTRATO+xTot-pago,pv=vales.find(v=>!v[2]);
 $('r-pago').textContent=$('f-pago').textContent=brl(pago);
 $('r-rest').textContent=$('f-rest').textContent=brl(rest);
-$('r-prox').innerHTML=(pv?`Próximo vale: <b>${pv[0].slice(0,5)} · ${brl(pv[1])}</b>`:'Contrato quitado.')+(xTot?`<br>Serviços extras: <b>${brl(xTot)}</b> (somados no restante)`:'');
+$('r-prox').innerHTML=(pv?`Próximo pagamento: <b>${pv[0].slice(0,5)} · ${brl(pv[1])}</b>`:'Contrato quitado.')+(xTot?`<br>Serviços extras: <b>${brl(xTot)}</b> (somados no restante)`:'');
 if(xTot){$('f-extr').hidden=false;$('f-ext').textContent=brl(xTot)}
 const SITX={pago:['Pago','c-gr'],combinado:['Combinado','c-or'],'a combinar':['A combinar','c-mu']};
 $('ext-serv').innerHTML=XS.length?XS.map(x=>{const s=SITX[x.sit]||SITX["combinado"];return`<tr><td>${esc(x.data||'')}</td><td>${esc(x.servico)}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td class="r">${brl(+x.valor||0)}</td></tr>`}).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>${brl(xTot)}</b></td></tr>`:'<tr><td colspan="4" style="color:var(--mute)">Nenhum serviço extra até agora.</td></tr>';
@@ -661,7 +665,7 @@ $('etapas').innerHTML=etapas.map((e,k)=>{const[s,c]=sitE(e),nc=e[4].filter(x=>x[
 const adE=ADI>=5&&e[3]<100&&(s.startsWith('Em andamento')||s==='Próxima');return`<details class="et"><summary><span class="en">${esc(e[0])}<small>${e[1].slice(0,5)} a ${e[2].slice(0,5)}${adE?'<span class="ad">adiantada</span>':''} · ${nc} de ${e[4].length} serviços prontos</small></span><span class="chip ${c}">${esc(s)}</span><span class="tl"><i><u style="width:${e[3]}%"></u></i><em>${e[3]}%</em></span>${TG('ver serviços')}</summary>
 <ul class="sv">${e[4].map(v=>{const[sn,sc]=SIT[v[3]];const real=v[5]?(v[5]===v[6]||!v[6]?`feito em <b>${v[5]}</b>`:`feito de <b>${v[5]} a ${v[6]}</b>`):'';
 const prev=v[1]===v[2]?v[1]:v[1]+' a '+v[2];
-return`<li><span class="s">${esc(v[0])}</span><span class="chip ${sc}">${sn}</span><span class="d">Previsto: ${prev}${v[4]?' · '+esc(v[4]):''}${real?' · '+real:''}${v[7]?'<br>'+esc(v[7]):''}</span></li>`}).join('')}</ul></details>`}).join('');
+return`<li><span class="s">${esc(v[0])}${G(v[0])}</span><span class="chip ${sc}">${sn}</span><span class="d">Previsto: ${prev}${v[4]?' · '+esc(v[4]):''}${real?' · '+real:''}${v[7]?'<br>'+esc(v[7]):''}</span></li>`}).join('')}</ul></details>`}).join('');
 
 /* ===== materiais ===== */
 let filtro='todos';
@@ -669,7 +673,7 @@ const st=m=>m[2]==null?['extra','Comprado a mais','c-bl']:m[3]>=m[2]?['ok','Cheg
 const nq=v=>String(v).replace('.',',');
 const lista=()=>{$('m-list').innerHTML=mats.map((e,k)=>{const it=e[1].filter(m=>{const s=st(m)[0];return filtro==='todos'||(filtro==='ok'?s==='ok'||s==='extra':s==='falta')});
 if(!it.length)return'';const c=e[1].filter(m=>m[2]!=null&&m[3]>=m[2]).length,t=e[1].filter(m=>m[2]!=null).length;
-return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">${esc(e[0])}<small>${c} de ${t} itens chegaram</small></span><span class="chip ${c===t?'c-gr':c?'c-or':'c-mu'}">${c===t?'Completo':c?'Em parte':'A comprar'}</span>${TG('ver itens')}</summary><ul class="mt">${it.map(m=>{const s=st(m);return`<li><span>${esc(m[0])}<br><span class="q">${m[2]!=null?nq(m[2])+' '+esc(m[1]):nq(m[3])+' '+esc(m[1])}</span></span><span class="chip ${s[2]}">${esc(s[1])}</span></li>`}).join('')}</ul></details>`}).join('')+extraHTML()||'<p class="note">Nada aqui.</p>'};
+return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">${esc(e[0])}<small>${c} de ${t} itens chegaram</small></span><span class="chip ${c===t?'c-gr':c?'c-or':'c-mu'}">${c===t?'Completo':c?'Em parte':'A comprar'}</span>${TG('ver itens')}</summary><ul class="mt">${it.map(m=>{const s=st(m);return`<li><span>${esc(m[0])}${G(m[0])||'<br>'}<span class="q">${m[2]!=null?nq(m[2])+' '+esc(m[1]):nq(m[3])+' '+esc(m[1])}</span></span><span class="chip ${s[2]}">${esc(s[1])}</span></li>`}).join('')}</ul></details>`}).join('')+extraHTML()||'<p class="note">Nada aqui.</p>'};
 function extraHTML(){const it=extras.filter(x=>filtro==='todos'||(filtro==='ok'?x[3]==='ok':x[3]!=='ok'));if(!it.length)return'';const nOk=extras.filter(x=>x[3]==='ok').length;
 return`<details class="et"${filtro!=='todos'?' open':''}><summary><span class="en">Pedidos fora da lista<small>${extras.length} itens pedidos à parte · ${nOk} chegaram</small></span><span class="chip c-bl">Extras</span>${TG('ver itens')}</summary><ul class="mt">${it.map(x=>`<li><span>${esc(x[0])}<br><span class="q">${nq(x[1])} ${esc(x[2])} · ${esc(x[5])}</span></span><span class="chip ${x[3]==='ok'?'c-gr':'c-or'}">${x[3]==='ok'?'Chegou '+esc(x[4]):'Encomendado'}</span></li>`).join('')}</ul></details>`}
 lista();
@@ -779,7 +783,7 @@ else if(!CH&&!DEMO)om.textContent='Para ver e guardar orçamentos, entrem de nov
 const lin=v=>{const nx=v===pv;return`<tr${nx?' class="nx"':''}><td>${v[0]}${NVV.has(v[0])?'<span class="nv">NOVO</span>':''}</td><td><span class="chip ${v[2]?'c-gr':nx?'c-or':'c-mu'}">${v[2]?'Pago':nx?'Próximo':'Previsto'}</span></td><td class="r">${brl(v[1])}</td></tr>`};
 const curta=VP.length?(pv?[pv]:[]).concat(VP.slice(-10).reverse()):VF.slice(0,10);
 const desV=()=>{const L=todos?vales:curta;$('vales').innerHTML=L.map(lin).join('')+`<tr><td><b>Total do contrato</b></td><td></td><td class="r"><b>${brl(vales.reduce((a,v)=>a+v[1],0))}</b></td></tr>`;
-$('v-tg').innerHTML=vales.length>curta.length?`<button type="button" class="tgb${todos?' on':''}">${todos?'fechar':'ver todos os '+vales.length+' vales'} <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''};
+$('v-tg').innerHTML=vales.length>curta.length?`<button type="button" class="tgb${todos?' on':''}">${todos?'fechar':'ver todos os '+vales.length+' pagamentos'} <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>`:''};
 $('v-tg').onclick=e=>{if(e.target.closest('.tgb')){todos=!todos;desV()}};desV()}
 
 
