@@ -80,6 +80,12 @@ h2{font-size:20px;line-height:1.2;margin:0;font-weight:600;margin-right:auto}
 .mrow b{font:600 22px/1.2 Outfit,sans-serif;white-space:nowrap}
 .mrow.tot{background:var(--pill);color:var(--pillInk)}.mrow.tot span{color:color-mix(in srgb,var(--pillInk) 70%,transparent)}
 .mrow.pg b{color:var(--gr)}
+.exl{display:grid;gap:10px}.exi{padding:14px;border-radius:18px;background:var(--soft)}.exi.ag{background:var(--orSoft)}
+.exi .l1{display:flex;justify-content:space-between;gap:12px;font-weight:600;line-height:1.35}.exi .l1 span{flex:1;min-width:0}.exi .l1 b{white-space:nowrap;flex:none}
+.exi .l2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--mute)}.exi.ag .chip{background:var(--card,#fff)}
+.exb{display:flex;gap:10px;margin-top:12px;max-width:420px}.exb .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;padding:0 10px;text-align:center}.exb .sec{background:none;color:var(--orInk);box-shadow:inset 0 0 0 1.5px var(--or)}
+.exm{font-size:13.5px;line-height:1.45;margin:10px 0 0}
+.exc{margin:16px 0 0;padding:14px 16px;border-radius:18px;border:1px solid var(--line)}.exc h3{margin:0 0 8px;font-size:15px}.exc ol{margin:0;padding-left:20px;font-size:14px;line-height:1.5;display:grid;gap:4px}.exc li::marker{color:var(--or);font-weight:700}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0}
 .note b{color:var(--ink)}
 .mtx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -469,8 +475,8 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 <section class="card"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/></svg></span><h2>Pagamentos da obra</h2></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Situação</th><th class="r">Valor</th></tr></thead><tbody id="vales"></tbody></table></div><div class="vtog" id="v-tg"></div></section>
 <section class="card" style="grid-column:1/-1" aria-labelledby="h-ex"><div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><h2 id="h-ex">Serviços extras (fora do orçamento)</h2></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Serviço</th><th>Situação</th><th class="r">Valor</th></tr></thead><tbody id="ext-serv"></tbody></table></div>
-<p class="note">Serviços pedidos durante a obra que não estavam no orçamento. Cada um é combinado antes de fazer.</p></section>
+<div class="exl" id="ext-serv"></div>
+<div class="exc"><h3>Como funciona a aprovação</h3><ol><li>A Borgui coloca aqui o serviço e o valor.</li><li>Você toca em <b>Aprovar</b> e <b>envia</b> a mensagem que já vem pronta no WhatsApp.</li><li>O serviço só começa depois dessa mensagem.</li><li>Aqui muda para <b>Aprovado</b> na próxima atualização, e o valor entra no Restante.</li></ol></div></section>
 
 </div>
 </section>
@@ -578,13 +584,15 @@ const p=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)
 for(let i=0;i<N;i++){const a0=Math.PI+(i+.12)/N*Math.PI,a1=Math.PI+(i+.88)/N*Math.PI,on=(i+1)/N<=av+.02;
 s+=`<path d="M${p(r1,a0)}L${p(r2,a0)}A${r2} ${r2} 0 0 1 ${p(r2,a1)}L${p(r1,a1)}A${r1} ${r1} 0 0 0 ${p(r1,a0)}Z" fill="${on?'#eb6319':'var(--soft)'}" stroke="${on?'#eb6319':'var(--line)'}" stroke-width="1.5" stroke-linejoin="round"/>`}
 g.innerHTML=s}
-const XS=(d.extras_serv||[]).filter(x=>x&&x.servico),xTot=XS.reduce((a,x)=>a+(+x.valor||0),0),xPg=XS.reduce((a,x)=>a+(x.sit==='pago'?(+x.valor||0):0),0);const pago=vales.reduce((a,v)=>a+(v[2]?v[1]:0),0)+xPg,rest=CONTRATO+xTot-pago,pv=vales.find(v=>!v[2]);
+const XS=(d.extras_serv||[]).filter(x=>x&&x.servico),XAG=XS.filter(x=>x.sit==='aguardando'),xTot=XS.reduce((a,x)=>a+(x.sit==='aguardando'||x.sit==='a combinar'?0:+x.valor||0),0),xPg=XS.reduce((a,x)=>a+(x.sit==='pago'?(+x.valor||0):0),0);const pago=vales.reduce((a,v)=>a+(v[2]?v[1]:0),0)+xPg,rest=CONTRATO+xTot-pago,pv=vales.find(v=>!v[2]);
 $('r-pago').textContent=$('f-pago').textContent=brl(pago);
 $('r-rest').textContent=$('f-rest').textContent=brl(rest);
-$('r-prox').innerHTML=(pv?`Próximo pagamento: <b>${pv[0].slice(0,5)} · ${brl(pv[1])}</b>`:'Contrato quitado.')+(xTot?`<br>Serviços extras: <b>${brl(xTot)}</b> (somados no restante)`:'');
+$('r-prox').innerHTML=(pv?`Próximo pagamento: <b>${pv[0].slice(0,5)} · ${brl(pv[1])}</b>`:'Contrato quitado.')+(xTot?`<br>Serviços extras: <b>${brl(xTot)}</b> (somados no restante)`:'')+(XAG.length?`<br><b>${XAG.length===1?'1 serviço extra aguarda':XAG.length+' serviços extras aguardam'} a sua aprovação.</b> Veja em Financeiro.`:'');
 if(xTot){$('f-extr').hidden=false;$('f-ext').textContent=brl(xTot)}
-const SITX={pago:['Pago','c-gr'],combinado:['Combinado','c-or'],'a combinar':['A combinar','c-mu']};
-$('ext-serv').innerHTML=XS.length?XS.map(x=>{const s=SITX[x.sit]||SITX["combinado"];return`<tr><td>${esc(x.data||'')}</td><td>${esc(x.servico)}</td><td><span class="chip ${s[1]}">${s[0]}</span></td><td class="r">${brl(+x.valor||0)}</td></tr>`}).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>${brl(xTot)}</b></td></tr>`:'<tr><td colspan="4" style="color:var(--mute)">Nenhum serviço extra até agora.</td></tr>';
+const SITX={pago:['Pago','c-gr'],aprovado:['Aprovado','c-gr'],combinado:['Combinado','c-or'],aguardando:['Aguardando aprovação','c-or'],'a combinar':['A combinar','c-mu']};
+$('ext-serv').innerHTML=XS.length?XS.map((x,i)=>{const s=SITX[x.sit]||SITX.combinado,v=+x.valor||0,ag=x.sit==='aguardando'&&v>0,n=x.n||i+1,ds=`nº ${n}: ${x.servico}, ${brl(v)}`.replace(/\u00a0/g,' '),bt=(t,c,m)=>`<a class="btn ${c}" data-t="${c?'d':'a'}" data-m="${esc(m)}" href="https://wa.me/5553984626922?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">${t}</a>`;
+return`<div class="exi${ag?' ag':''}"><div class="l1"><span>${n}. ${esc(x.servico)}</span><b>${v?brl(v):''}</b></div><div class="l2"><span class="chip ${s[1]}">${s[0]}${x.sit==='aprovado'&&x.aprovado?' em '+esc(x.aprovado):''}</span>${x.data?`<span>${esc(x.data)}</span>`:''}</div>${ag?`<div class="exb">${bt('Aprovar','',`Olá Rafael! Aprovo o serviço extra ${ds}.`)}${bt('Tenho dúvida','sec',`Olá Rafael! Tenho uma dúvida sobre o serviço extra ${ds}.`)}</div><p class="exm" hidden></p>`:''}</div>`}).join('')+(xTot?`<div class="mrow"><span>Total aprovado</span><b>${brl(xTot)}</b></div>`:''):'<p class="note" style="margin:0">Nenhum serviço extra até agora.</p>';
+$('ext-serv').addEventListener('click',e=>{const a=e.target.closest('.exb a');if(!a)return;const m=a.closest('.exi').querySelector('.exm');m.hidden=false;m.innerHTML=a.dataset.t==='a'?'Abrimos o WhatsApp com a mensagem pronta. <b>A aprovação vale depois que você enviar.</b>':'Abrimos o WhatsApp com a mensagem pronta. É só enviar.'});
 const DOCS=(d.docs||[]).filter(x=>x&&okUrl(x.url));DI=DOCS.filter(x=>x.tipo==='imagem');
 $('doc-img').innerHTML=DI.map((x,i)=>`<button type="button" class="fo dc" data-i="${i}"><img src="${esc(x.url)}" alt="${esc(x.nome)}" loading="lazy"><span>${esc(x.nome)}</span></button>`).join('');
 const DP=DOCS.filter(x=>x.tipo!=='imagem');
