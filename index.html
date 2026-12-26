@@ -812,7 +812,7 @@ $('v-tg').onclick=e=>{if(e.target.closest('.tgb')){todos=!todos;desV()}};desV()}
 let C3=null,r3=null;
 const c3ch=()=>r3??=crypto.subtle.importKey('raw',Uint8Array.from(atob(C3.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
 const c3le=async nome=>{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(C3.k+':'+nome)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24),u='3d/'+h+'.png';
-let r=null,g=null;try{const N='borgui-3d-'+(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(C3.k)).then(x=>[...new Uint8Array(x,0,5)].join('')));g=await caches.open(N);r=await g.match(u);if(nome==='index.html')for(const c of await caches.keys())if(c.startsWith('borgui-3d-')&&c!==N)caches.delete(c)}catch(e){}/* já baixado neste celular (continua cifrado) */
+let r=null,g=null;try{const N='borgui-3d-'+(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(C3.k)).then(x=>[...new Uint8Array(x,0,5)].join('')));g=await caches.open(N);r=await g.match(u);if(nome===(C3.pag||'index.html'))for(const c of await caches.keys())if(c.startsWith('borgui-3d-')&&c!==N)caches.delete(c)}catch(e){}/* já baixado neste celular (continua cifrado) */
 if(!r){r=await fetch(u);if(!r.ok)throw Error('3d '+r.status);try{await g?.put(u,r.clone())}catch(e){}}
 const b=await r.arrayBuffer(),v=new DataView(b);let p=8;while(v.getUint32(p+4)!==0x626f5267)p+=12+v.getUint32(p);const z=new Uint8Array(b,p+8,v.getUint32(p));return crypto.subtle.decrypt({name:'AES-GCM',iv:z.slice(0,12)},await c3ch(),z.slice(12))};
 const tres=()=>{if(!C3||$('s3d').dataset.ok)return;$('s3d').dataset.ok=1;$('s3d').hidden=false;$('c3n').textContent='Girem a casa, passeiem por dentro e vejam a obra de hoje. Imagem ilustrativa. Usa uns '+C3.mb+' MB de internet na primeira vez.';
@@ -821,7 +821,7 @@ const fecha=()=>{const t=$('c3t');if(!t)return;t.remove();document.documentEleme
 /* o voltar do celular fecha o 3D e fica no portal */addEventListener('popstate',fecha);
 $('c3').onclick=async()=>{if($('c3t'))return;const t=document.createElement('div');t.id='c3t';t.setAttribute('role','dialog');t.setAttribute('aria-label','Maquete em 3D');t.innerHTML='<div class="esp">Abrindo a casa</div><button type="button" id="c3x" aria-label="Fechar o 3D">×</button>';document.body.append(t);document.documentElement.style.overflow='hidden';history.pushState({c3:1},'');$('c3x').onclick=()=>history.back();
 window.__casa3d={le:c3le,hoje:C3.hoje,nome:C3.nome};
-try{const h=new TextDecoder().decode(await c3le('index.html'));if(!t.isConnected)return;const f=document.createElement('iframe');f.title='Maquete em 3D';f.onload=()=>t.querySelector('.esp')?.remove();f.srcdoc=h;t.append(f);f.focus()}catch(e){const q=t.querySelector('.esp');if(q)q.textContent='Não abriu agora. Vejam a internet e tentem de novo.'}}};
+try{const h=new TextDecoder().decode(await c3le(C3.pag||'index.html'));if(!t.isConnected)return;const f=document.createElement('iframe');f.title='Maquete em 3D';f.onload=()=>t.querySelector('.esp')?.remove();f.srcdoc=h;t.append(f);f.focus()}catch(e){const q=t.querySelector('.esp');if(q)q.textContent='Não abriu agora. Vejam a internet e tentem de novo.'}}};
 
 /* ===== tutorial e instalar o app (v3) ===== */
 let DEF=null,ESTADO='';addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e;instUI()});
