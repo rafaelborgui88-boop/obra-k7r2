@@ -111,9 +111,15 @@ h2{font-size:20px;line-height:1.2;margin:0;font-weight:600;margin-right:auto}
 .seg{display:inline-flex;background:#26272a;border-radius:99px;padding:4px}
 .seg button{min-height:36px;padding:0 16px;border:0;border-radius:99px;background:none;color:#d9d4cd;font:600 14px Inter,sans-serif;cursor:pointer}
 .seg button.on{background:var(--or);color:#fff}
-.v3d{position:relative;height:clamp(260px,42vw,380px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2b2c30,#151515);touch-action:none}
-.v3d svg{display:block;width:100%;height:100%;cursor:grab}
-.v3d .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#b7b1a9;pointer-events:none}
+.c3{position:relative;display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:#2b2c30;cursor:pointer;aspect-ratio:16/11;font:inherit;color:#fff}
+.c3 img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.c3 img.on{opacity:1}
+.c3::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(rgb(20 18 16/0),rgb(20 18 16/.62));pointer-events:none}
+.c3 b{position:absolute;z-index:1;left:50%;bottom:16px;transform:translateX(-50%);min-height:48px;padding:0 24px;border-radius:14px;background:#fff;color:#232323;font-size:16px;font-weight:600;display:flex;align-items:center;gap:9px;white-space:nowrap}.c3 b svg{width:20px;height:20px;fill:none;stroke:#eb6319;stroke-width:2;stroke-linejoin:round}
+.c3:focus-visible{outline:3px solid #eb6319;outline-offset:3px}
+.c3n{margin:10px 2px 0;font-size:14px;line-height:1.45;color:#b7b1a9}
+#c3t{position:fixed;inset:0;z-index:60;background:#eb6319;color:#fff}#c3t iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#c3t .esp{position:absolute;inset:0;pointer-events:none;display:grid;place-content:center;justify-items:center;gap:14px;font-size:19px;font-weight:600;padding:24px;text-align:center}
+#c3x{position:absolute;z-index:2;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:48px;height:48px;border:0;border-radius:14px;background:rgb(35 35 35/.78);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lg2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lg2 span{font-size:13px;padding:4px 10px;border-radius:99px;background:#26272a;color:#d9d4cd;white-space:nowrap}
 .lg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -306,7 +312,7 @@ window[cb]=r=>{clearTimeout(t);delete window[cb];s.remove();try{const v=(r.table
 s.onerror=()=>{clearTimeout(t);no('rede')};s.src='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?headers=0&tq='+encodeURIComponent('select A')+'&tqx=responseHandler:'+cb+'&_='+Date.now();document.head.appendChild(s)});
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&/drive\.google\.com\/thumbnail/.test(i.src)&&!i.dataset.f){i.dataset.f=1;i.src='https://lh3.googleusercontent.com/d/'+new URL(i.src).searchParams.get('id')+'=w1600'}},true);
 return pegar().then(C=>{const K='borgui-k-'+C.s,KC='borgui-c-'+C.s;const hx=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-const abrir=async k=>{const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(C.i)},k,b(C.c));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate'))).text())};
+const abrir=async k=>{window.__K3__=k;const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(C.i)},k,b(C.c));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate'))).text())};
 const daSenha=async pw=>{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.toLowerCase().replace(/[^a-z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
 return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(C.s),iterations:600000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},true,['decrypt'])};
 return new Promise(async ok=>{try{const g=localStorage.getItem(K),gc=localStorage.getItem(KC);if(g&&gc){window.__CHAVE__=gc;const k=await crypto.subtle.importKey('raw',b(g),'AES-GCM',true,['decrypt']);ok(await abrir(k));return}}catch(e){}
@@ -370,11 +376,10 @@ L.hidden=true;ok(d)}catch(e){E.textContent='Código incorreto. Confiram e tentem
 </div>
 
 <div class="grid g2">
-<section class="card obra" aria-labelledby="h-3d">
-<div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></span><h2 id="h-3d">Sua obra em 3D</h2>
-<div class="seg" role="group" aria-label="Ver a obra"><button type="button" class="on" data-m="hoje">Hoje</button><button type="button" data-m="pronta">Pronta</button><button type="button" data-m="dentro">Por dentro</button></div></div>
-<div class="v3d" id="v3d"><span class="hint">Arraste para girar · pinça para aproximar</span><button type="button" class="ctl" id="v3p">▶ Girar</button></div>
-<div class="lg2" id="lg3"><span><i style="background:#a9a39a"></i>pronto</span><span><i style="background:#eb6319"></i>em andamento</span><span><i style="border:1px dashed #b7b1a9"></i>ainda vai ser feito</span><span><i style="background:#5b5852"></i>muro que já existia</span><span>segue o cronograma</span></div>
+<section class="card obra" aria-labelledby="h-3d" id="s3d" hidden>
+<div class="head"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></span><h2 id="h-3d">Sua obra em 3D</h2></div>
+<button type="button" class="c3" id="c3"><img id="c3i" alt="Imagem ilustrativa da casa pronta"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>Abrir em 3D</b></button>
+<p class="c3n" id="c3n"></p>
 </section>
 
 <section class="card" aria-labelledby="h-px">
@@ -803,93 +808,20 @@ $('v-tg').onclick=e=>{if(e.target.closest('.tgb')){todos=!todos;desV()}};desV()}
 
 }
 
-/* ===== 3D (desenho próprio, sem internet) — medidas da planta do projeto ===== */
-let r3=null;
-const tres=()=>{if(r3)return;const box=$('v3d');if(!box.clientWidth)return;r3=1;
-const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('role','img');sv.setAttribute('aria-label','Maquete 3D da área de churrasqueira, conforme a planta');box.prepend(sv);
-/* metros. x da esquerda para a direita olhando de frente; z do fundo (0) para a frente (4,30); y altura.
-   tipos: m muro existente · e estaca · v viga · w parede nova · g vidro · k esquadria preta · c acabamento/estrutura · mo móvel · r telhado · fl piso */
-const PAR='#e9dfd0',PED='#2e2a27',POR='#bdb7ae',MAD='#9b5b2d';
-const B=[];const add=(x,y,z,w,h,d,c,t)=>B.push([x,y,z,w,h,d,c,t]);const BX=4.96,BZ=2.15,RT=3.15;
-/* muros existentes (2 m): fundo e laterais */
-add(0,0,0,9.92,2,.15,'#6b6760','m');add(0,0,0,.14,2,4.15,'#6b6760','m');add(9.78,0,0,.14,2,4.15,'#6b6760','m');
-/* fundação: 6 estacas e vigas (frente + internas 6,45 m) */
-[[.07,4.22],[3.3,4.22],[6.6,4.22],[9.85,4.22],[2.71,2.95],[1.54,3.02]].forEach(p=>add(p[0]-.13,0,p[1]-.13,.26,.05,.26,'#f2eee8','e'));
-add(0,0,4.15,9.92,.3,.15,'#eb6319','v');add(2.64,0,.15,.14,.3,2.8,'#eb6319','v');add(.14,0,2.95,2.5,.3,.14,'#eb6319','v');add(1.48,0,3.09,.12,.3,1.06,'#eb6319','v');
-/* paredes novas: 1,50 m sobre o muro, frente inteira e internas */
-add(0,2,0,9.92,1.5,.15,PAR,'w');add(0,2,.15,.14,1.5,4.0,PAR,'w');add(9.78,2,.15,.14,1.5,4.0,PAR,'w');
-add(0,0,4.15,.47,3.5,.15,PAR,'w');add(.47,0,4.15,.63,1.5,.15,PAR,'w');add(.47,2.1,4.15,.63,1.4,.15,PAR,'w');add(1.1,0,4.15,.82,3.5,.15,PAR,'w');
-add(1.92,2.2,4.15,7.0,1.3,.15,PAR,'w');add(8.92,0,4.15,1.0,3.5,.15,PAR,'w');
-add(2.64,.3,.15,.14,2.4,2.8,PAR,'wi');add(.14,.3,2.95,1.68,2.4,.14,PAR,'wi');add(1.82,2.4,2.95,.82,.3,.14,PAR,'wi');
-add(1.48,.3,3.09,.12,2.4,.48,PAR,'wi');add(1.48,2.4,3.57,.12,.3,.58,PAR,'wi');
-/* lavabo: vaso e pia na mesma parede; depósito: prateleira */
-add(.3,0,3.12,.38,.42,.55,'#f4f2ee','mo');add(.3,.42,3.12,.38,.35,.16,'#f4f2ee','mo');add(.85,.78,3.1,.55,.05,.42,PED,'mo');add(.9,0,3.12,.45,.78,.3,'#3a3633','mo');
-add(.2,0,.8,.42,1.8,1.9,'#55585c','mo');add(.6,0,.25,.5,.45,.45,'#b88a58','mo');add(1.75,0,.25,.75,.5,.4,'#26282a','mo');
-/* beiral emoldurando a porta-janela, como na fachada */
-add(1.72,2.3,4.3,7.98,.16,.32,'#f3ece2','c');add(9.54,0,4.3,.16,2.46,.32,'#f3ece2','c');
-/* porta-janela 7,00 × 2,20 (4 folhas, alumínio preto) e janela do lavabo */
-add(1.92,0,4.2,7.0,2.2,.03,'#a9cbd9','g');add(1.92,2.12,4.18,7.0,.08,.08,'#1b1b1b','k');add(1.92,0,4.18,7.0,.06,.08,'#1b1b1b','k');
-[1.92,3.67,5.42,7.17,8.86].forEach(x=>add(x,0,4.18,.06,2.2,.08,'#1b1b1b','k'));
-add(.47,1.5,4.2,.63,.6,.03,'#a9cbd9','g');add(.47,1.5,4.18,.63,.05,.08,'#1b1b1b','k');add(.47,2.05,4.18,.63,.05,.08,'#1b1b1b','k');add(.47,1.5,4.18,.05,.6,.08,'#1b1b1b','k');add(1.05,1.5,4.18,.05,.6,.08,'#1b1b1b','k');add(.76,1.5,4.18,.04,.6,.08,'#1b1b1b','k');
-/* telhado escondido pela platibanda e chaminés */
-add(.14,3.15,.15,9.64,.06,4.0,'#b9bcbf','r');
-add(9.1,2.2,.15,.6,2.1,.55,POR,'c');add(2.8,1.0,.2,.5,3.0,.5,POR,'c');
-/* piso e calçada da frente */
-add(.14,0,.15,9.64,.02,4.0,'#d8cfc3','fl');add(0,0,4.3,9.92,.03,1.0,'#cfc6ba','fl');
-/* lareira de canto + bancada baixa com TV (parede do depósito) */
-add(2.78,0,.15,.6,1.0,.9,POR,'mo');add(2.78,1.0,.15,.6,1.7,.9,POR,'mo');add(2.78,0,1.05,.5,.38,2.05,POR,'mo');add(2.78,.38,1.05,.52,.04,2.05,PED,'mo');add(2.78,1.1,1.4,.04,.75,1.35,'#111','mo');
-/* sofá virado para a TV */
-add(3.98,0,.85,.8,.42,2.2,'#8c8079','mo');add(4.58,.42,.85,.2,.4,2.2,'#7f746d','mo');add(3.98,.42,.85,.8,.18,.18,'#7f746d','mo');add(3.98,.42,2.87,.8,.18,.18,'#7f746d','mo');
-/* mesa de jantar com 6 cadeiras */
-add(5.64,.72,1.5,.82,.05,2.05,MAD,'mo');add(5.68,0,1.55,.06,.72,.06,'#222','mo');add(6.4,0,1.55,.06,.72,.06,'#222','mo');add(5.68,0,3.45,.06,.72,.06,'#222','mo');add(6.4,0,3.45,.06,.72,.06,'#222','mo');
-[1.8,2.4,3.0].forEach(z=>{add(5.2,0,z,.42,.46,.42,'#2a2725','mo');add(5.2,.46,z,.06,.45,.42,'#2a2725','mo');add(6.6,0,z,.42,.46,.42,'#2a2725','mo');add(6.96,.46,z,.06,.45,.42,'#2a2725','mo')});
-/* bancada de apoio com 3 banquetas */
-add(7.71,0,.55,.45,.95,1.5,POR,'mo');add(7.69,.95,.53,.49,.05,1.54,PED,'mo');[.85,1.3,1.75].forEach(z=>add(7.3,0,z,.3,.7,.3,'#1e1e1e','mo'));
-/* parede da direita: churrasqueira, pia, cooktop, geladeira */
-add(9.08,0,.15,.7,2.2,1.2,POR,'mo');add(9.12,.95,.3,.02,.45,.9,'#3a2415','mo');add(9.18,0,1.35,.6,.88,1.75,'#2f2c2a','mo');add(9.15,.88,1.35,.63,.04,1.75,PED,'mo');add(9.18,0,3.15,.6,1.8,.75,'#6f7174','mo');
-/* v3: cada peça segue um serviço do cronograma */
-const SV3={};etapas.forEach(e=>e[4].forEach(x=>{SV3[x[0]]=x[3]}));
-const S3=n=>{let v=SV3[n];if(v==null){const k=Object.keys(SV3).find(x=>x.toLowerCase().startsWith(n.toLowerCase()));v=k?SV3[k]:'n'}return v==='p'?'a':v};
-const ST=k=>{if(k==='*vigas'){if(S3('Concretagem das vigas')==='c')return'c';return['Formas das vigas','Ferragem das vigas','Concretagem das vigas'].some(n=>S3(n)!=='n')?'a':'n'}
-if(k==='*paredes'){const p=S3('Paredes (sobre o muro');if(p!=='n')return p;return S3('Marcação das paredes')!=='n'?'a':'n'}return S3(k)};
-B.forEach(b=>{const t=b[7];if(t==='e')b[8]='Escavação e concretagem das estacas';else if(t==='v')b[8]='*vigas';else if(t==='w'||t==='wi')b[8]='*paredes';else if(t==='r')b[8]='Telhas aluzinco';
-else if(t==='fl')b[8]=b[2]>=4.3?'Calçada da frente':'Contrapiso';else if(t==='c')b[8]=b[6]==='#f3ece2'?'Viga com beiral':'Chaminés';
-else if(t==='mo'&&b[6]===POR)b[8]=b[0]>9?'Churrasqueira':b[0]>7?'Bancada de apoio':'Lareira'});
-const REB=()=>ST('Reboco externo')==='c';
-const COR=(t,c)=>t==='e'||t==='v'?'#a9a39a':t==='fl'?'#b9b3aa':t==='r'?'#b9bcbf':(t==='w'||t==='wi')&&!REB()?'#b8673f':c;
-const CX=4.96,CZ=2.4,L=[.45,.85,.55];{const n=Math.hypot(...L);L.forEach((v,i)=>L[i]=v/n)}
-const FACES=[[[0,0,1],[4,5,7,6]],[[0,0,-1],[0,2,3,1]],[[1,0,0],[1,5,7,3]],[[-1,0,0],[0,2,6,4]],[[0,1,0],[2,3,7,6]],[[0,-1,0],[0,4,5,1]]];
-let th=-.32,ph=.42,zm=1,auto=!RM,modo='hoje',spin=false;const pb=$('v3p');pb.onclick=e=>{e.stopPropagation();spin=!spin;auto=false;pb.classList.toggle('on',spin);pb.textContent=spin?'❚❚ Parar':'▶ Girar'};pb.addEventListener('pointerdown',e=>e.stopPropagation());
-const sh=(hex,k)=>{const n=parseInt(hex.length===4?hex.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3').slice(1):hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return`rgb(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0})`};
-const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
-const s=Math.min(W/12.5,H/7.2)*zm,ox=W/2,oy=H*.6,ct=Math.cos(th),st_=Math.sin(th),cp=Math.cos(ph),sp_=Math.sin(ph);
-const P=(x,y,z)=>{x-=CX;z-=CZ;const x1=x*ct-z*st_,z1=x*st_+z*ct,y2=y*cp-z1*sp_,z2=y*sp_+z1*cp;return[ox+s*x1,oy-s*y2,z2]};
-const R=n=>{const z1=n[0]*st_+n[2]*ct;return n[1]*sp_+z1*cp};
-const pts=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2,p=P(CX+Math.cos(a)*7.8,0,CZ+Math.sin(a)*5.2);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1))}
-let base=`<defs><pattern id="tj" width="10" height="5" patternUnits="userSpaceOnUse"><rect width="10" height="5" fill="#b8673f"/><path d="M0 .25H10M0 2.75H10M2.5 .25V2.75M7.5 2.75V5" stroke="#7a3f25" stroke-width=".55"/></pattern><radialGradient id="sd"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><polygon points="${pts.join(' ')}" fill="#3d3832" opacity=".6"/>`;const lay=[[],[],[],[]];
-B.forEach(b=>{let[x,y,z,w,h,d,c,t]=b;const hoje=modo==='hoje',dentro=modo==='dentro';let gh=false,tex=false;
-if(hoje){const st=b[8]?ST(b[8]):(t==='m'?'c':'n');if(t==='mo'&&!b[8])return;if((t==='fl'||t==='r'||t==='mo')&&st==='n')return;
-if(t==='g'||t==='k'||st==='n')gh=true;else if(st==='a')c='#eb6319';else{c=COR(t,c);tex=(t==='w'||t==='wi')&&!REB()}}
-if(dentro&&t==='r')return;
-if(dentro&&(t==='w'||t==='wi'||t==='m'||t==='c'||t==='g'||t==='k')){if(y>=1.05)return;h=Math.min(h,1.05-y)}
-if(!hoje&&t==='v')c='#cfc8be';
-const v=[];for(let i=0;i<8;i++)v.push(P(x+(i&1?w:0),y+(i&2?h:0),z+(i&4?d:0)));
-FACES.forEach(([n,ix])=>{if(R(n)<=0&&!gh)return;const q=ix.map(k=>v[k]),dp=q.reduce((a,p)=>a+p[2],0)/4;
-const lit=.55+.5*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-const poly=`<polygon points="${q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" `+(gh?`fill="none" stroke="#c9c2b8" stroke-opacity=".3" stroke-dasharray="3 4" stroke-width="1"/>`:tex?`fill="url(#tj)" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><polygon points="${q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="#000" fill-opacity="${Math.max(0,(1.05-lit)*.75).toFixed(2)}"/>`:`fill="${sh(c,lit)}"${t==='g'?' fill-opacity=".5"':''} stroke="rgba(0,0,0,.16)" stroke-width=".5"/>`);
-let k=1;if(t==='fl')k=0;else if(t==='r')k=2;else if(t==='mo'||t==='wi')k=1;else if(n[1]!==0)k=(n[1]>0&&y+h>=RT)?3:1;else{const fx=x+w/2+n[0]*w/2,fz=z+d/2+n[2]*d/2;k=(n[0]*(BX-fx)+n[2]*(BZ-fz))>0?1:3}
-lay[k].push([dp,poly])})});
-lay.forEach(l=>l.sort((a,b)=>a[0]-b[0]));sv.innerHTML=base+lay.map(l=>l.map(f=>f[1]).join('')).join('')};
-const ptr=new Map();let d0=0,z0=1;
-sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);auto=false;spin=false;pb.classList.remove('on');pb.textContent='▶ Girar';if(ptr.size===2){const[a,b]=[...ptr.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=zm}});
-sv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
-if(ptr.size===1){th+=(e.clientX-o[0])*.008;ph=Math.min(1.3,Math.max(.08,ph+(e.clientY-o[1])*.006))}else if(ptr.size===2&&d0){const[a,b]=[...ptr.values()];zm=Math.min(2.4,Math.max(.7,z0*Math.hypot(a[0]-b[0],a[1]-b[1])/d0))}draw()});
-const fim=e=>{ptr.delete(e.pointerId);if(ptr.size<2)d0=0};sv.addEventListener('pointerup',fim);sv.addEventListener('pointercancel',fim);
-sv.addEventListener('wheel',e=>{e.preventDefault();zm=Math.min(2.4,Math.max(.7,zm*(e.deltaY<0?1.08:.93)));auto=false;draw()},{passive:false});
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{modo=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));if(modo==='dentro'&&ph<.7)ph=.85;draw()}));
-const ro3=new ResizeObserver(draw);ro3.observe(box);
-let t0=0;const gira=t=>{if($('v-resumo').classList.contains('on')){if(spin){th+=.007;draw()}else if(auto){th=-.32+Math.sin(t/4000)*.55;draw()}}requestAnimationFrame(gira)};draw();requestAnimationFrame(gira)};
-
+/* ===== Sua obra em 3D: a imagem abre a maquete em tela cheia. Tudo cifrado; a chave vem dentro dos dados da obra ===== */
+let C3=null,r3=null;
+const c3ch=()=>r3??=crypto.subtle.importKey('raw',Uint8Array.from(atob(C3.k),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const c3le=async nome=>{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(C3.k+':'+nome)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24),u='3d/'+h+'.png';
+let r=null,g=null;try{const N='borgui-3d-'+(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(C3.k)).then(x=>[...new Uint8Array(x,0,5)].join('')));g=await caches.open(N);r=await g.match(u);if(nome==='index.html')for(const c of await caches.keys())if(c.startsWith('borgui-3d-')&&c!==N)caches.delete(c)}catch(e){}/* já baixado neste celular (continua cifrado) */
+if(!r){r=await fetch(u);if(!r.ok)throw Error('3d '+r.status);try{await g?.put(u,r.clone())}catch(e){}}
+const b=await r.arrayBuffer(),v=new DataView(b);let p=8;while(v.getUint32(p+4)!==0x626f5267)p+=12+v.getUint32(p);const z=new Uint8Array(b,p+8,v.getUint32(p));return crypto.subtle.decrypt({name:'AES-GCM',iv:z.slice(0,12)},await c3ch(),z.slice(12))};
+const tres=()=>{if(!C3||$('s3d').dataset.ok)return;$('s3d').dataset.ok=1;$('s3d').hidden=false;$('c3n').textContent='Girem a casa, passeiem por dentro e vejam a obra de hoje. Imagem ilustrativa. Usa uns '+C3.mb+' MB de internet na primeira vez.';
+c3le('capa').then(b=>{const i=$('c3i');i.onload=()=>i.classList.add('on');i.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))}).catch(()=>{});
+const fecha=()=>{const t=$('c3t');if(!t)return;t.remove();document.documentElement.style.overflow='';window.__casa3d=null;$('c3').focus({preventScroll:true})};
+/* o voltar do celular fecha o 3D e fica no portal */addEventListener('popstate',fecha);
+$('c3').onclick=async()=>{if($('c3t'))return;const t=document.createElement('div');t.id='c3t';t.setAttribute('role','dialog');t.setAttribute('aria-label','Maquete em 3D');t.innerHTML='<div class="esp">Abrindo a casa</div><button type="button" id="c3x" aria-label="Fechar o 3D">×</button>';document.body.append(t);document.documentElement.style.overflow='hidden';history.pushState({c3:1},'');$('c3x').onclick=()=>history.back();
+window.__casa3d={le:c3le,hoje:C3.hoje,nome:C3.nome};
+try{const h=new TextDecoder().decode(await c3le('index.html'));if(!t.isConnected)return;const f=document.createElement('iframe');f.title='Maquete em 3D';f.onload=()=>t.querySelector('.esp')?.remove();f.srcdoc=h;t.append(f);f.focus()}catch(e){const q=t.querySelector('.esp');if(q)q.textContent='Não abriu agora. Vejam a internet e tentem de novo.'}}};
 
 /* ===== tutorial e instalar o app (v3) ===== */
 let DEF=null,ESTADO='';addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e;instUI()});
@@ -956,7 +888,7 @@ const abrir=()=>{let id=location.hash.slice(1);if(!views.includes(id))id='resumo
 views.forEach(v=>$('v-'+v).classList.toggle('on',v===id));links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 const t=$('v-'+id).querySelector('.vt');if(t&&!RM)forma(t,0);
 scrollTo(0,0);if(id==='cronograma')requestAnimationFrame(eixo);if(id==='resumo')requestAnimationFrame(tres);if(window.__conta)window.__conta(id)};
-window.__COFRE__.then(d=>{if(TRANC)logo();atraso=logoFim();start(d);addEventListener('hashchange',abrir);abrir();posStart()}).catch(()=>{sp.classList.add('out');$('erro').hidden=false});
+window.__COFRE__.then(d=>{if(TRANC)logo();atraso=logoFim();start(d);fetch('3d/chave.json').then(r=>r.ok?r.json():null).then(async q=>{if(!q)return;const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));C3=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(q.i)},window.__K3__,u(q.c))));if(d.casa3d&&d.casa3d.hoje&&d.casa3d.hoje.servicos)C3.hoje=d.casa3d.hoje;tres()}).catch(()=>{});addEventListener('hashchange',abrir);abrir();posStart()}).catch(()=>{sp.classList.add('out');$('erro').hidden=false});
 }
 </script>
 </body>
